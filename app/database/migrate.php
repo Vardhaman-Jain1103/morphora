@@ -15,8 +15,9 @@
  *  11 - Reliably convert legacy PMC project lists to checkbox-driven lists.
  *  12 - Normalize content order values and prevent duplicate positions.
  *  13 - Add hero image field to pages.
+ *  14 - Publish the supplied 2026 privacy policy.
  */
-const DB_VERSION = 13;
+const DB_VERSION = 14;
 
 function migrate(): void
 {
@@ -33,6 +34,7 @@ function migrate(): void
         pages_hero_column();
         $seed = seed_data();
         about_seed($seed);
+        privacy_policy_update();
         $about = row('SELECT id, body FROM pages WHERE slug = "about"');
         if ($about) {
             $body = about_body_v2((string)$about['body']);
@@ -46,6 +48,21 @@ function migrate(): void
         error_log('Morphora migration failed: ' . $e->getMessage());
         if (cfg('debug')) throw $e;
     }
+}
+
+function privacy_policy_body(): string
+{
+    $body = file_get_contents(APP . '/database/privacy-policy.html');
+    if ($body === false || trim($body) === '') {
+        throw new RuntimeException('app/database/privacy-policy.html is missing or empty.');
+    }
+    return trim($body);
+}
+
+function privacy_policy_update(): void
+{
+    $page = row('SELECT id FROM pages WHERE slug = "privacy-policy"');
+    if ($page) q('UPDATE pages SET body = ? WHERE id = ?', [privacy_policy_body(), $page['id']]);
 }
 
 /** Give each sortable resource consecutive one-based positions and enforce unique positions per table. */

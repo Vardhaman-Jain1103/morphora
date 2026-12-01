@@ -123,11 +123,10 @@
   </div>
 </section>
 
-<?= sc_testimonials(['label' => '( Client stories )', 'h2' => 'What our clients <em>say.</em>']) ?>
-
 <?php if (!empty($clientLogos)): ?>
 <section class="client-logos" aria-label="Client logos">
-  <div class="client-logos-viewport">
+  <button class="client-logo-nav client-logo-prev" type="button" data-logo-direction="-1" aria-label="Move client logos left" title="Move left" aria-pressed="false">←</button>
+  <div class="client-logos-viewport" tabindex="0" role="region" aria-label="Client logos slider">
     <div class="client-logo-track">
 <?php foreach ([$clientLogos, $clientLogos] as $groupIndex => $logoGroup): ?>
       <div class="client-logo-group"<?= $groupIndex > 0 ? ' aria-hidden="true"' : '' ?>>
@@ -144,8 +143,11 @@
 <?php endforeach ?>
     </div>
   </div>
+  <button class="client-logo-nav client-logo-next" type="button" data-logo-direction="1" aria-label="Move client logos right" title="Move right" aria-pressed="true">→</button>
 </section>
 <?php endif ?>
+
+<?= sc_testimonials(['label' => '( Client stories )', 'h2' => 'What our clients <em>say.</em>']) ?>
 
 <!-- ZONE GALLERY (opened by clicking an area) -->
 <div class="zg" id="zg" role="dialog" aria-modal="true" aria-labelledby="zgT" hidden>
