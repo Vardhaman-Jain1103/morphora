@@ -473,7 +473,8 @@
     ]
    ],
    "sort_order": 1,
-   "featured": 1
+    "featured": 1,
+    "pmc": 1
   },
   {
    "slug": "codal-ahmedabad",
@@ -657,7 +658,8 @@
     ]
    ],
    "sort_order": 4,
-   "featured": 1
+    "featured": 1,
+    "pmc": 1
   },
   {
    "slug": "gro-value-mumbai",
@@ -705,7 +707,8 @@
     ]
    ],
    "sort_order": 5,
-   "featured": 1
+    "featured": 1,
+    "pmc": 1
   },
   {
    "slug": "i-i-fidelis-thane",
@@ -765,7 +768,8 @@
     ]
    ],
    "sort_order": 6,
-   "featured": 1
+    "featured": 1,
+    "pmc": 1
   }
  ],
  "cities": [

@@ -46,6 +46,11 @@ if ($step === 'form' && is_post()) {
             q('UPDATE settings SET v = ? WHERE k = "site_url"', [rtrim((string)cfg('base_url'), '/')]);
             foreach ($seed['pages'] as $p) {
                 if (($p['slug'] ?? '') === 'about') $p['body'] = about_values_v6((string)$p['body']);
+                if (($p['slug'] ?? '') === 'pmc') $p['body'] = preg_replace(
+                    '~<!--sc:projects \{"label":"\( 04 - Our work \)","h2":"Projects we have <em>managed\.</em>","slugs":\[[^\]]*\],"three":false\}-->~',
+                    '<!--sc:projects {"label":"( 04 - Our work )","h2":"Projects we have <em>managed.</em>","pmc":true,"three":false}-->',
+                    (string)$p['body']
+                );
                 $ins('pages', $p);
             }
             foreach ($seed['posts'] as $p) $ins('posts', $p + ['status' => 'published']);

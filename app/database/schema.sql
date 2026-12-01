@@ -87,6 +87,7 @@ CREATE TABLE IF NOT EXISTS projects (
   cover VARCHAR(255) NOT NULL DEFAULT '',
   gallery MEDIUMTEXT NULL,            -- JSON: [[thumb, full], …]
   featured TINYINT(1) NOT NULL DEFAULT 1,
+  pmc TINYINT(1) NOT NULL DEFAULT 0,
   sort_order INT NOT NULL DEFAULT 0,
   status ENUM('draft','published') NOT NULL DEFAULT 'published',
   seo_title VARCHAR(255) NOT NULL DEFAULT '',

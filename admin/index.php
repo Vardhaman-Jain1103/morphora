@@ -419,7 +419,7 @@ function admin_list(): void
   <td><?php
     if ($first) { echo '<a href="/admin/?r=edit&amp;t=' . e($t) . '&amp;id=' . $row['id'] . '">' . e($k === 'slug' ? path_for((string)$v) : $v) . '</a>'; $first = false; }
     elseif ($k === 'status') echo status_pill((string)$v, ['published' => 'Published', 'draft' => 'Draft', 'closed' => 'Closed']);
-    elseif (in_array($k, ['featured', 'top'], true)) echo $v ? '✓' : '';
+    elseif (in_array($k, ['featured', 'pmc', 'top'], true)) echo $v ? '✓' : '';
     elseif (in_array($k, ['updated_at', 'created_at'], true)) echo e(ago((string)$v));
     elseif ($k === 'published_at') echo e(fmt_date($v)) . ($v > date('Y-m-d') ? ' <span class="pill draft">Scheduled</span>' : '');
     elseif ($k === 'code') echo (int)$v === 302 ? 'Temporary' : 'Permanent';

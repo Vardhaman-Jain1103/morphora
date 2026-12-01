@@ -10,8 +10,11 @@
  *   6 - Add vector icons and align numbers in the About page values section.
  *   7 - Add project categories and category assignments.
  *   8 - Seed demo project categories and assign uncategorized projects.
+ *   9 - Add a PMC-page checkbox for selected projects.
+ *  10 - Use PMC selections instead of hardcoded PMC project slugs.
+ *  11 - Reliably convert legacy PMC project lists to checkbox-driven lists.
  */
-const DB_VERSION = 8;
+const DB_VERSION = 11;
 
 function migrate(): void
 {
@@ -20,6 +23,7 @@ function migrate(): void
         if (!val("SHOW TABLES LIKE 'settings'")) return;           // not installed yet: /install/ does everything
         schema_apply();
         project_category_columns();
+        pmc_project_column();
         seed_project_categories();
         seo_columns();
         role_columns();
@@ -66,6 +70,29 @@ function seo_columns(): void
             );
             if (!$exists) db()->exec("ALTER TABLE `{$table}` ADD COLUMN `{$column}` {$definition}");
         }
+    }
+}
+
+/** Add the PMC visibility flag to databases installed before project selection was added. */
+function pmc_project_column(): void
+{
+    $hasPmc = (int)val(
+        'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+        ['projects', 'pmc']
+    );
+    if (!$hasPmc) db()->exec('ALTER TABLE projects ADD COLUMN pmc TINYINT(1) NOT NULL DEFAULT 0 AFTER featured');
+
+    $pmc = row('SELECT id, body FROM pages WHERE slug = "pmc"');
+    if ($pmc) {
+        $body = (string)$pmc['body'];
+        $body = preg_replace_callback('~<!--sc:projects\s+(\{.*?\})\s*-->~s', function ($match) {
+            $options = json_decode($match[1], true);
+            if (!is_array($options) || ($options['h2'] ?? '') !== 'Projects we have <em>managed.</em>') return $match[0];
+            unset($options['slugs']);
+            $options['pmc'] = true;
+            return '<!--sc:projects ' . json_encode($options, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '-->';
+        }, $body);
+        q('UPDATE pages SET body = ? WHERE id = ?', [$body, $pmc['id']]);
     }
 }
 

@@ -72,7 +72,7 @@ function resources(): array
         ],
         'projects' => [
             'title' => 'Projects', 'one' => 'project', 'table' => 'projects', 'order' => 'sort_order, id', 'search' => ['name', 'city'],
-            'list' => ['name' => 'Project', 'city' => 'City', 'size' => 'Size', 'status' => 'Status', 'featured' => 'On home'],
+            'list' => ['name' => 'Project', 'city' => 'City', 'size' => 'Size', 'status' => 'Status', 'featured' => 'On home', 'pmc' => 'On PMC'],
             'url' => fn($r) => '/portfolio/' . $r['slug'] . '/',
             'seo_details' => true, 'seo_source' => 'summary',
             'fields' => [
@@ -84,12 +84,13 @@ function resources(): array
                 'delivery' => ['Delivery', 'text', 'help' => 'For example “Design & Build” or “Managed & executed with …”.'],
                 'status' => $status,
                 'featured' => ['Show on home page', 'check'],
+                'pmc' => ['Show on PMC page', 'check', 'help' => 'Display this project in the “Projects we have managed” section on the PMC page.'],
                 'sort_order' => ['Order', 'number', 'help' => 'Lower numbers come first.'],
                 'cover' => ['Main photo', 'image', 'required'],
                 'summary' => ['About the project', 'html', 'help' => 'Optional write-up shown under the project facts.'],
                 'gallery' => ['Gallery', 'gallery', 'help' => 'Upload photos; drag to reorder. Visitors can click to enlarge.'],
             ] + $seoFields($schemaOptions['projects']),
-            'defaults' => ['status' => 'published', 'featured' => 1, 'sort_order' => 10],
+            'defaults' => ['status' => 'published', 'featured' => 1, 'pmc' => 0, 'sort_order' => 10],
         ],
         'team' => [
             'title' => 'Team', 'one' => 'team member', 'table' => 'team', 'order' => 'sort_order, id', 'search' => ['name', 'role'],

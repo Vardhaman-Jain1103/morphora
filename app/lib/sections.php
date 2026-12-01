@@ -28,6 +28,10 @@ function projects_list(bool $featuredOnly = false): array
 {
     return rows('SELECT p.*, pc.name AS category_name FROM projects p LEFT JOIN project_categories pc ON pc.id = p.category_id WHERE p.status="published"' . ($featuredOnly ? ' AND p.featured=1' : '') . ' ORDER BY p.sort_order, p.id');
 }
+function pmc_projects_list(): array
+{
+    return rows('SELECT p.*, pc.name AS category_name FROM projects p LEFT JOIN project_categories pc ON pc.id = p.category_id WHERE p.status="published" AND p.pmc=1 ORDER BY p.sort_order, p.id');
+}
 function cities_count(): int { static $n; return $n ??= (int)val('SELECT COUNT(*) FROM cities WHERE status="published"'); }
 
 /* ----------------------------------------------------------- building blocks */
@@ -117,10 +121,17 @@ function post_cards(array $list, bool $all = false): string { return implode("\n
 /* -------------------------------------------------------- shortcode sections */
 function sc_projects(array $o): string
 {
-    $all = projects_list();
+    $requestPath = trim((string)(parse_url((string)($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: ''), '/');
+    $isPmc = $requestPath === 'pmc' || !empty($o['pmc']) || ($o['h2'] ?? '') === 'Projects we have <em>managed.</em>';
+    $all = $isPmc ? pmc_projects_list() : projects_list();
     $list = [];
-    if (!empty($o['slugs'])) { $by = array_column($all, null, 'slug'); foreach ($o['slugs'] as $s) if (isset($by[$s])) $list[] = $by[$s]; }
-    if (!$list) $list = array_slice($all, 0, (int)($o['limit'] ?? (!empty($o['three']) ? 3 : 4)));
+    if ($isPmc) {
+        $list = $all;
+    } elseif (!empty($o['slugs'])) {
+        $by = array_column($all, null, 'slug');
+        foreach ($o['slugs'] as $s) if (isset($by[$s])) $list[] = $by[$s];
+    }
+    if (!$isPmc && !$list) $list = array_slice($all, 0, (int)($o['limit'] ?? (!empty($o['three']) ? 3 : 4)));
     if (!$list) return '';
     $cards = implode("\n", array_map(fn($p) => '      ' . wcard($p), $list));
     return "<section class=\"sec\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\"><div><span class=\"mono lbl\">{$o['label']}</span><h2 class=\"disp\">{$o['h2']}</h2></div><a class=\"btn ghost\" href=\"/portfolio/\">All projects</a></div>\n    <div class=\"work-grid" . (!empty($o['three']) ? ' three' : '') . "\">\n{$cards}\n    </div>\n  </div>\n</section>";
