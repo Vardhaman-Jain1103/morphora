@@ -394,7 +394,7 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .ft a{display:block;margin-bottom:8px;text-transform:capitalize;transition:color .3s}
 .ft a:hover{color:var(--stone)}
 .ft-mark{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.ft-mark span{position:absolute;left:50%;bottom:-.08em;transform:translateX(-50%);white-space:nowrap;font-family:Georgia,serif;font-size:clamp(36px,11vw,200px);font-weight:600;line-height:.8;letter-spacing:-.065em;background:linear-gradient(180deg,rgba(236,231,223,.075),rgba(132,34,162,.035));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft-mark span{position:absolute;left:50%;bottom:.1em;transform:translateX(-50%);white-space:nowrap;font-family:Georgia,serif;font-size:clamp(20px,10.5vw,200px);font-weight:600;line-height:.8;letter-spacing:-.065em;background:linear-gradient(180deg,rgba(236,231,223,.075),rgba(132,34,162,.035));-webkit-background-clip:text;background-clip:text;color:transparent}
 .legal{display:flex;justify-content:space-between;margin-top:0;padding-top:20px;border-top:1px solid rgba(236,231,223,.15);color:rgba(236,231,223,.4)}
 
 /* reveal */
