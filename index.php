@@ -374,7 +374,7 @@ function api_apply(): void
         $job['id'] ?? null, $job['title'] ?? 'General application', $name, $email, $phone, $in('portfolio', 255), $in('message', 4000), $cv, mb_substr(basename((string)$_FILES['cv']['name']), 0, 255), $ip,
     ]);
     $id = (int)db()->lastInsertId();
-    send_mail(setting('notify_email', setting('email')), 'New job application: ' . $name . ' - ' . ($job['title'] ?? 'General'),
+    send_mail(notification_recipients(), 'New job application: ' . $name . ' - ' . ($job['title'] ?? 'General'),
         "New application from the careers page.\n\nName:      {$name}\nEmail:     {$email}\nPhone:     {$phone}\nRole:      " . ($job['title'] ?? 'General application') . "\nPortfolio: " . $in('portfolio', 255) . "\n\n" . $in('message', 4000) . "\n\nCV and details: " . abs_url('/admin/?r=applications&id=' . $id) . "\n", $email);
     $back('Thank you! We have received your application and will be in touch if there is a fit.', true);
 }

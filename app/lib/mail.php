@@ -3,10 +3,40 @@
  * Notification emails via PHP mail() - works on Hostinger once the "from" address exists on your
  * domain (hPanel → Emails). Failures are logged, never shown to visitors: the lead is already saved.
  */
+function notification_recipients(): string
+{
+    $recipients = ['hello@morphoraspaces.com'];
+    $seen = ['hello@morphoraspaces.com' => true];
+    foreach (explode(',', setting('notify_email')) as $email) {
+        $email = trim($email);
+        if ($email === '') continue;
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            error_log('Morphora: ignoring invalid notification email address.');
+            continue;
+        }
+        $key = strtolower($email);
+        if (!isset($seen[$key])) {
+            $recipients[] = $email;
+            $seen[$key] = true;
+        }
+    }
+    return implode(', ', $recipients);
+}
+
 function send_mail(string $to, string $subject, string $text, ?string $replyTo = null): bool
 {
-    $to = trim($to);
-    if ($to === '' || !filter_var(explode(',', $to)[0], FILTER_VALIDATE_EMAIL)) return false;
+    $recipients = array_values(array_unique(array_map('trim', explode(',', $to))));
+    if (!$recipients) {
+        error_log('Morphora: could not send mail: no recipients configured.');
+        return false;
+    }
+    foreach ($recipients as $recipient) {
+        if (!filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
+            error_log('Morphora: could not send mail: invalid recipient address.');
+            return false;
+        }
+    }
+    $to = implode(', ', $recipients);
     $from = (string)cfg('mail_from', 'no-reply@' . (parse_url((string)cfg('base_url'), PHP_URL_HOST) ?: 'localhost'));
     $name = setting('site_name', 'Morphora Spaces');
     $headers = [
@@ -31,5 +61,5 @@ function notify_enquiry(array $d, int $id): void
     $src = $d['source'] === 'chat' ? 'chat assistant' : 'enquiry form';
     $text = "New enquiry from the website {$src}.\n\n" . implode("\n", $lines) .
         "\n\nOpen in admin: " . abs_url('/admin/?r=enquiries&id=' . $id) . "\n";
-    send_mail(setting('notify_email', setting('email')), 'New enquiry: ' . $d['name'] . ($d['city'] ? ' (' . $d['city'] . ')' : ''), $text, $d['email'] ?: null);
+    send_mail(notification_recipients(), 'New enquiry: ' . $d['name'] . ($d['city'] ? ' (' . $d['city'] . ')' : ''), $text, $d['email'] ?: null);
 }
