@@ -42,13 +42,14 @@ function crumbs_html(array $items): string
     return $h . '</nav>';
 }
 
-/** Page hero. $o: crumb, h1 (HTML), lead (HTML), btns(false = none), cta, btn2 [label, href], img, imgAlt */
+/** Page hero. $o: crumb, h1 (HTML), lead (HTML), btns(false = none), cta, btn2 [label, href], img, imgAlt, heroClass */
 function phero(array $o): string
 {
     $act = ($o['btns'] ?? true) === false ? '' :
         '<div class="btns"><a class="btn" href="#contact">' . e($o['cta'] ?? 'Get a free consultation') . '</a>' .
         (!empty($o['btn2']) ? '<a class="btn ghost" href="' . e($o['btn2'][1]) . '">' . e($o['btn2'][0]) . '</a>' : '') . '</div>';
-    $h = "<section class=\"phero\">\n  <div class=\"wrap\">\n    " . crumbs_html($o['crumb'] ?? []) . "\n    <h1 class=\"disp\">{$o['h1']}</h1>\n    <div class=\"phero-meta\"><p>{$o['lead']}</p>{$act}</div>\n  </div>\n</section>";
+    $heroClass = !empty($o['heroClass']) ? ' ' . e((string)$o['heroClass']) : '';
+    $h = "<section class=\"phero{$heroClass}\">\n  <div class=\"wrap\">\n    " . crumbs_html($o['crumb'] ?? []) . "\n    <h1 class=\"disp\">{$o['h1']}</h1>\n    <div class=\"phero-meta\"><p>{$o['lead']}</p>{$act}</div>\n  </div>\n</section>";
     if (!empty($o['img'])) $h .= "\n<section class=\"pimg\"><div class=\"wrap\"><div><img src=\"" . e($o['img']) . '" alt="' . e($o['imgAlt'] ?? '') . '" fetchpriority="high"></div></div></section>';
     return $h;
 }

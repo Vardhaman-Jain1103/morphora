@@ -116,7 +116,7 @@
         <p class="plan-hint mono">↳ Hover to preview · click an area to see its photos</p>
       </div>
       <div class="zcard">
-        <div class="ph" id="zPh"></div>
+        <div class="ph" id="zPh"><button type="button" class="zone-arrow zone-prev" id="zonePrev" aria-label="Previous office area">←</button><button type="button" class="zone-arrow zone-next" id="zoneNext" aria-label="Next office area">→</button></div>
         <div class="bd"><span class="mono" id="zK">Area 01 · ~8% of floor space</span><h3 id="zT">Reception</h3><p id="zD"></p><ul id="zL"></ul><button type="button" class="zbtn mono" id="zBtn">View photos <span>↗</span></button></div>
       </div>
     </div>

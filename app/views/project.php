@@ -1,5 +1,5 @@
 <?php /** @var array $p  @var array $gallery  @var array $others */ ?>
-<?= phero(['crumb' => [['Portfolio', '/portfolio/'], [$p['name'], null]], 'h1' => e($p['name']) . ', <em>' . e($p['city']) . '.</em>', 'lead' => e("A {$p['size']} office in {$p['city']}. {$p['delivery']}."), 'cta' => 'Plan a similar office', 'img' => $p['cover'], 'imgAlt' => $p['name'] . ' office interior, ' . $p['city']]) ?>
+<?= phero(['heroClass' => 'project-hero', 'crumb' => [['Portfolio', '/portfolio/'], [$p['name'], null]], 'h1' => e($p['name']) . ', <em>' . e($p['city']) . '.</em>', 'lead' => e("A {$p['size']} office in {$p['city']}. {$p['delivery']}."), 'cta' => 'Plan a similar office', 'img' => $p['cover'], 'imgAlt' => $p['name'] . ' office interior, ' . $p['city']]) ?>
 
 <section class="sec" style="padding-top:60px">
   <div class="wrap">
