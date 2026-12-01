@@ -29,10 +29,10 @@ function detect_mime(string $tmp): string
 }
 
 /** Saves an uploaded image; returns [url, null] or [null, error]. */
-function save_image(array $f, int $maxMb = 8): array
+function save_image(array $f, int $maxMb = 50): array
 {
     if ($err = upload_error($f)) return [null, $err];
-    if ($f['size'] > $maxMb * 1048576) return [null, "Images must be under {$maxMb} MB."];
+    if ($f['size'] > $maxMb * 1048576) return [null, "Images must be {$maxMb} MB or smaller."];
     $mime = detect_mime($f['tmp_name']);
     if (!isset(IMAGE_TYPES[$mime])) return [null, 'Only JPG, PNG, WebP, GIF or SVG images are allowed.'];
     if ($mime === 'image/svg+xml' && preg_match('/<script|on\w+\s*=|javascript:/i', (string)file_get_contents($f['tmp_name']))) return [null, 'This SVG contains scripts and was rejected.'];
