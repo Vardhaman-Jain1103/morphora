@@ -77,6 +77,7 @@ textarea{resize:vertical}
 .edit{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 .edit-side{position:sticky;top:20px}
 .edit.has-seo .edit-side{position:static}
+.edit.side-only{display:block}.edit.side-only .edit-main{display:none}.edit.side-only .edit-side{position:static;max-width:100%}.edit.side-only .edit-side .card{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}.edit.side-only .edit-side .card .field-slug,.edit.side-only .edit-side .card .field-image,.edit.side-only .edit-side .card .row-btns{grid-column:1/-1}
 .field{margin-bottom:16px}
 .field>label{margin-bottom:6px}
 .field label i{color:var(--err);font-style:normal}

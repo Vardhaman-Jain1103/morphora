@@ -139,7 +139,8 @@ function field_html(string $k, array $f, $v): string
             $in = "<input id=\"{$id}\" type=\"date\" name=\"{$k}\" value=\"" . e(substr($v, 0, 10)) . "\"{$req}>";
             break;
         case 'number':
-            $in = "<input id=\"{$id}\" type=\"number\" name=\"{$k}\" value=\"" . e($v) . "\"{$req}>";
+            $min = $k === 'sort_order' ? ' min="1"' : '';
+            $in = "<input id=\"{$id}\" type=\"number\" name=\"{$k}\" value=\"" . e($v) . "\"{$min}{$req}>";
             break;
         case 'slug':
             $in = '<div class="slug"><span>' . e($f['prefix'] ?? '/') . "</span><input id=\"{$id}\" name=\"{$k}\" value=\"" . e($v) . '"' . $ro . (!empty($f['from']) ? ' data-from="f_' . e($f['from']) . '"' : '') . ' pattern="[a-z0-9-]*"></div>';

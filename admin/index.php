@@ -464,7 +464,10 @@ function admin_edit(): void
             $type = $f[1]; $raw = $_POST[$k] ?? '';
             switch ($type) {
                 case 'check': $v = empty($_POST[$k]) ? 0 : 1; break;
-                case 'number': $v = (int)$raw; break;
+                case 'number':
+                    $v = $k === 'sort_order' ? filter_var($raw, FILTER_VALIDATE_INT) : (int)$raw;
+                    if ($v === false) $v = 0;
+                    break;
                 case 'date': $v = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$raw) ? $raw : null; break;
                 case 'gallery':
                     $g = json_decode((string)$raw, true);
@@ -479,6 +482,13 @@ function admin_edit(): void
         }
         if ($t === 'posts' && !$rec && ($data['author'] ?? '') === '') $data['author'] = (string)admin_user()['name'];
         if ($t === 'projects' && ($data['category_id'] ?? '') === '') $data['category_id'] = null;
+        if (isset($data['sort_order']) && !$errors) {
+            if ($data['sort_order'] < 1) {
+                $errors[] = 'Order must be 1 or higher.';
+            } elseif ((int)val("SELECT COUNT(*) FROM {$R['table']} WHERE sort_order = ? AND id <> ?", [$data['sort_order'], $id])) {
+                $errors[] = 'Order ' . $data['sort_order'] . ' is already assigned to another ' . $R['one'] . '. Choose a free number; existing items will not be moved automatically.';
+            }
+        }
         if ($t === 'project_categories' && !$errors && (int)val('SELECT COUNT(*) FROM project_categories WHERE name = ? AND id <> ?', [$data['name'], $id])) {
             $errors[] = 'A project category with that name already exists.';
         }
@@ -527,6 +537,9 @@ function admin_edit(): void
     }
 
     if ($t === 'posts' && !$rec) $R['defaults']['author'] = (string)admin_user()['name'];
+    if (!$rec && isset($R['fields']['sort_order'])) {
+        $R['defaults']['sort_order'] = (int)val("SELECT COALESCE(MAX(sort_order), 0) + 1 FROM {$R['table']}");
+    }
     $vals = $rec ?? ($R['defaults'] ?? []);
     $main = $side = $seo = '';
     foreach ($R['fields'] as $k => $f) {
@@ -540,7 +553,7 @@ function admin_edit(): void
     ob_start(); ?>
 <p><a href="/admin/?r=list&amp;t=<?= e($t) ?>">← All <?= e(strtolower($R['title'])) ?></a><?php if ($url): ?> · <a href="<?= e($url) ?><?= ($rec['status'] ?? 'published') !== 'published' ? '?preview=1' : '' ?>" target="_blank">View on site ↗</a><?php endif ?></p>
 <?php foreach ($errors as $er): ?><p class="msg err"><?= e($er) ?></p><?php endforeach ?>
-<form method="post" class="edit<?= $seo !== '' ? ' has-seo' : '' ?>" id="editForm">
+<form method="post" class="edit<?= $seo !== '' ? ' has-seo' : '' ?><?= $main === '' ? ' side-only' : '' ?>" id="editForm">
   <?= csrf_field() ?>
   <div class="edit-main"><?= $main ?></div>
   <aside class="edit-side">

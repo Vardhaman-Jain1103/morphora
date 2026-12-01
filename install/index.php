@@ -54,12 +54,17 @@ if ($step === 'form' && is_post()) {
                 $ins('pages', $p);
             }
             foreach ($seed['posts'] as $p) $ins('posts', $p + ['status' => 'published']);
-            foreach ($seed['projects'] as $p) { $p['gallery'] = json_encode($p['gallery'], JSON_UNESCAPED_SLASHES); $ins('projects', $p); }
+            foreach ($seed['projects'] as $i => $p) {
+                $p['gallery'] = json_encode($p['gallery'], JSON_UNESCAPED_SLASHES);
+                $p['sort_order'] = $i + 1;
+                $ins('projects', $p);
+            }
             seed_project_categories();
             foreach ($seed['cities'] as $c) $ins('cities', $c);
             foreach ($seed['jobs'] as $j) $ins('jobs', $j);
             foreach ($seed['redirects'] as $r) $ins('redirects', $r);
             about_seed($seed);
+            normalize_sort_orders();
             q('INSERT INTO settings (k, v) VALUES ("db_version", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [(string)DB_VERSION]);
             $pdo->commit();
             $done[] = sprintf('Content loaded: %d pages, %d articles, %d projects, %d cities, %d jobs, %d redirects from the old site.',

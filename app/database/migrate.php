@@ -13,8 +13,10 @@
  *   9 - Add a PMC-page checkbox for selected projects.
  *  10 - Use PMC selections instead of hardcoded PMC project slugs.
  *  11 - Reliably convert legacy PMC project lists to checkbox-driven lists.
+ *  12 - Normalize content order values and prevent duplicate positions.
+ *  13 - Add hero image field to pages.
  */
-const DB_VERSION = 11;
+const DB_VERSION = 13;
 
 function migrate(): void
 {
@@ -25,8 +27,10 @@ function migrate(): void
         project_category_columns();
         pmc_project_column();
         seed_project_categories();
+        normalize_sort_orders();
         seo_columns();
         role_columns();
+        pages_hero_column();
         $seed = seed_data();
         about_seed($seed);
         $about = row('SELECT id, body FROM pages WHERE slug = "about"');
@@ -41,6 +45,32 @@ function migrate(): void
     } catch (Throwable $e) {
         error_log('Morphora migration failed: ' . $e->getMessage());
         if (cfg('debug')) throw $e;
+    }
+}
+
+/** Give each sortable resource consecutive one-based positions and enforce unique positions per table. */
+function normalize_sort_orders(): void
+{
+    $tables = ['project_categories', 'projects', 'team', 'testimonials'];
+    foreach ($tables as $table) {
+        $index = 'uq_' . $table . '_sort_order';
+        $hasIndex = (int)val(
+            'SELECT COUNT(*) FROM INFORMATION_SCHEMA.STATISTICS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ? AND NON_UNIQUE = 0',
+            [$table, $index]
+        );
+        if (!$hasIndex) {
+            $items = rows("SELECT id, sort_order FROM `{$table}` ORDER BY sort_order, id");
+            if ($items) {
+                $maxAbs = max(array_map(fn($item) => abs((int)$item['sort_order']), $items));
+                $offset = $maxAbs + count($items) + 1;
+                q("UPDATE `{$table}` SET sort_order = sort_order + ?", [$offset]);
+                foreach ($items as $i => $item) {
+                    q("UPDATE `{$table}` SET sort_order = ? WHERE id = ?", [$i + 1, $item['id']]);
+                }
+            }
+            db()->exec("ALTER TABLE `{$table}` ALTER COLUMN sort_order SET DEFAULT 1");
+            db()->exec("ALTER TABLE `{$table}` ADD UNIQUE KEY `{$index}` (sort_order)");
+        }
     }
 }
 
@@ -134,10 +164,10 @@ function project_category_columns(): void
 function seed_project_categories(): void
 {
     $categories = [
-        'Corporate Offices' => 10,
-        'Technology Workspaces' => 20,
-        'Design & Build' => 30,
-        'Office Interiors' => 40,
+        'Corporate Offices' => 1,
+        'Technology Workspaces' => 2,
+        'Design & Build' => 3,
+        'Office Interiors' => 4,
     ];
     $categoryIds = [];
     foreach ($categories as $name => $order) {
@@ -162,6 +192,16 @@ function seed_project_categories(): void
         $name = $assignments[$project['slug']] ?? 'Office Interiors';
         q('UPDATE projects SET category_id = ? WHERE id = ? AND category_id IS NULL', [$categoryIds[$name], $project['id']]);
     }
+}
+
+/** Add hero image column to the pages table. */
+function pages_hero_column(): void
+{
+    $exists = (int)val(
+        'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+        ['pages', 'hero']
+    );
+    if (!$exists) db()->exec("ALTER TABLE pages ADD COLUMN hero VARCHAR(255) NOT NULL DEFAULT '' AFTER foot_title");
 }
 
 /** Create any missing tables (every statement in schema.sql is CREATE TABLE IF NOT EXISTS). */

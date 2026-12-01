@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS pages (
   schema_type VARCHAR(32) NOT NULL DEFAULT 'auto',
   foot_label VARCHAR(255) NOT NULL DEFAULT '',
   foot_title VARCHAR(255) NOT NULL DEFAULT '',
+  hero VARCHAR(255) NOT NULL DEFAULT '',
   body MEDIUMTEXT NULL,
   noindex TINYINT(1) NOT NULL DEFAULT 0,
   nofollow TINYINT(1) NOT NULL DEFAULT 0,
@@ -70,9 +71,10 @@ CREATE TABLE IF NOT EXISTS posts (
 CREATE TABLE IF NOT EXISTS project_categories (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
-  sort_order INT NOT NULL DEFAULT 10,
+  sort_order INT NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uq_project_categories_name (name)
+  UNIQUE KEY uq_project_categories_name (name),
+  UNIQUE KEY uq_project_categories_sort_order (sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS projects (
@@ -88,7 +90,7 @@ CREATE TABLE IF NOT EXISTS projects (
   gallery MEDIUMTEXT NULL,            -- JSON: [[thumb, full], …]
   featured TINYINT(1) NOT NULL DEFAULT 1,
   pmc TINYINT(1) NOT NULL DEFAULT 0,
-  sort_order INT NOT NULL DEFAULT 0,
+  sort_order INT NOT NULL DEFAULT 1,
   status ENUM('draft','published') NOT NULL DEFAULT 'published',
   seo_title VARCHAR(255) NOT NULL DEFAULT '',
   seo_desc VARCHAR(400) NOT NULL DEFAULT '',
@@ -103,6 +105,7 @@ CREATE TABLE IF NOT EXISTS projects (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   KEY category_id (category_id),
+  UNIQUE KEY uq_projects_sort_order (sort_order),
   CONSTRAINT fk_projects_category FOREIGN KEY (category_id) REFERENCES project_categories(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -202,10 +205,11 @@ CREATE TABLE IF NOT EXISTS team (
   bio TEXT NULL,
   linkedin VARCHAR(255) NOT NULL DEFAULT '',
   message MEDIUMTEXT NULL,            -- founder's message (optional)
-  sort_order INT NOT NULL DEFAULT 10,
+  sort_order INT NOT NULL DEFAULT 1,
   status ENUM('draft','published') NOT NULL DEFAULT 'published',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_team_sort_order (sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS testimonials (
@@ -215,10 +219,11 @@ CREATE TABLE IF NOT EXISTS testimonials (
   company VARCHAR(150) NOT NULL DEFAULT '',
   quote TEXT NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT '',
-  sort_order INT NOT NULL DEFAULT 10,
+  sort_order INT NOT NULL DEFAULT 1,
   status ENUM('draft','published') NOT NULL DEFAULT 'published',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_testimonials_sort_order (sort_order)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 301/302 redirects (old WordPress URLs are seeded here so rankings carry over)
