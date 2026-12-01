@@ -125,6 +125,28 @@
 
 <?= sc_testimonials(['label' => '( Client stories )', 'h2' => 'What our clients <em>say.</em>']) ?>
 
+<?php if (!empty($clientLogos)): ?>
+<section class="client-logos" aria-label="Client logos">
+  <div class="client-logos-viewport">
+    <div class="client-logo-track">
+<?php foreach ([$clientLogos, $clientLogos] as $groupIndex => $logoGroup): ?>
+      <div class="client-logo-group"<?= $groupIndex > 0 ? ' aria-hidden="true"' : '' ?>>
+<?php foreach ($logoGroup as $logo):
+    $logoPath = (string)$logo[0];
+    $logoName = pathinfo(basename($logoPath), PATHINFO_FILENAME);
+    $logoName = preg_replace('/-[a-f0-9]{6}$/i', '', $logoName);
+    $logoName = trim(ucwords(str_replace(['-', '_'], ' ', $logoName)));
+    $logoAlt = $logoName !== '' && strtolower($logoName) !== 'logo' ? $logoName . ' logo' : 'Client logo';
+?>
+        <div class="client-logo"><img src="<?= e($logoPath) ?>" alt="<?= e($logoAlt) ?>" loading="lazy"></div>
+<?php endforeach ?>
+      </div>
+<?php endforeach ?>
+    </div>
+  </div>
+</section>
+<?php endif ?>
+
 <!-- ZONE GALLERY (opened by clicking an area) -->
 <div class="zg" id="zg" role="dialog" aria-modal="true" aria-labelledby="zgT" hidden>
   <div class="zg-top"><div><span class="mono" id="zgK">Area 01</span><h3 class="disp" id="zgT">Reception</h3></div><span class="mono zg-count" id="zgCount"></span><button type="button" class="zg-x" id="zgClose" aria-label="Close gallery">✕</button></div>
@@ -180,28 +202,6 @@
     </div>
   </div>
 </section>
-
-<?php if (!empty($clientLogos)): ?>
-<section class="client-logos" aria-label="Client logos">
-  <div class="client-logos-viewport">
-    <div class="client-logo-track">
-<?php foreach ([$clientLogos, $clientLogos] as $groupIndex => $logoGroup): ?>
-      <div class="client-logo-group"<?= $groupIndex > 0 ? ' aria-hidden="true"' : '' ?>>
-<?php foreach ($logoGroup as $logo):
-    $logoPath = (string)$logo[0];
-    $logoName = pathinfo(basename($logoPath), PATHINFO_FILENAME);
-    $logoName = preg_replace('/-[a-f0-9]{6}$/i', '', $logoName);
-    $logoName = trim(ucwords(str_replace(['-', '_'], ' ', $logoName)));
-    $logoAlt = $logoName !== '' && strtolower($logoName) !== 'logo' ? $logoName . ' logo' : 'Client logo';
-?>
-        <div class="client-logo"><img src="<?= e($logoPath) ?>" alt="<?= e($logoAlt) ?>" loading="lazy"></div>
-<?php endforeach ?>
-      </div>
-<?php endforeach ?>
-    </div>
-  </div>
-</section>
-<?php endif ?>
 
 <!-- FAQ -->
 <?= sc_faq(['label' => '( FAQs )', 'items' => home_faq()]) ?>
