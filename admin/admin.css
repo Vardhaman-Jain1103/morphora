@@ -49,6 +49,13 @@ code{background:#efe9f2;padding:1px 6px;border-radius:4px}
 .tbl tr.unread td:first-child a{font-weight:600}
 .tbl .acts{text-align:right;white-space:nowrap}
 .tbl a{text-decoration:none}
+.tbl .row-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.tbl .icon-action-form{display:inline-flex;margin:0}
+.tbl .icon-action{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);cursor:pointer}
+.tbl .icon-action:hover{border-color:var(--plum);color:var(--plum);background:#faf3fc}
+.tbl .icon-action.danger{color:var(--err)}
+.tbl .icon-action.danger:hover{border-color:#e8c4bf;background:#fbe9e7}
+.tbl .icon-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:500;background:#eee;color:#555}
 .pill.new{background:#f3e6f8;color:var(--plum)}.pill.published,.pill.won,.pill.hired{background:#e6f5ec;color:var(--ok)}
 .pill.draft,.pill.contacted,.pill.shortlisted,.pill.interview{background:#fdf5e4;color:var(--warn)}
@@ -94,6 +101,16 @@ textarea{resize:vertical}
 .gal-items figure.drag{opacity:.4}
 .gal-items img{width:100%;height:100%;object-fit:cover;display:block}
 .gal-items button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:13px}
+
+/* sortable list drag-and-drop */
+.drag-col{width:32px;padding:0 4px!important}
+.drag-handle{display:flex;align-items:center;justify-content:center;padding:10px 6px;cursor:grab;color:var(--mut);touch-action:none}
+.drag-handle:active{cursor:grabbing}
+.drag-dots{display:inline-block;width:15px;height:15px;background-image:radial-gradient(circle,currentColor 1.5px,transparent 1.5px);background-size:5px 5px}
+.sr-no-cell{color:var(--mut);font-size:13px;font-weight:500;width:52px}
+.tbl-sortable tr.row-dragging{opacity:.35}
+.tbl-sortable tr.drag-over td{background:#f3eaf8}
+.tbl-sortable tr.drag-over td:first-child{box-shadow:inset 3px 0 0 var(--plum)}
 
 /* editor */
 .ed{border:1px solid #d6cfc4;border-radius:8px;overflow:hidden;background:#fff;margin-top:6px}

@@ -33,6 +33,7 @@ switch ($r) {
     case 'cv': admin_cv(); break;
     case 'list': admin_list(); break;
     case 'edit': admin_edit(); break;
+    case 'reorder': admin_reorder(); break;
     case 'settings': admin_settings(); break;
     case 'users': admin_users($me); break;
     case 'account': admin_account($me); break;
@@ -410,14 +411,17 @@ function admin_list(): void
   <?php if (!empty($R['seo_details'])): ?><select name="seo_filter"><option value="">All SEO statuses</option><option value="missing_keyword"<?= $seoFilter === 'missing_keyword' ? ' selected' : '' ?>>Focus keyword missing</option><option value="missing_title"<?= $seoFilter === 'missing_title' ? ' selected' : '' ?>>SEO title missing</option><option value="missing_description"<?= $seoFilter === 'missing_description' ? ' selected' : '' ?>>SEO description missing</option><option value="noindex"<?= $seoFilter === 'noindex' ? ' selected' : '' ?>>Noindex items</option></select><?php endif ?>
   <?php if (empty($R['nocreate'])): ?><a class="btn" href="/admin/?r=edit&amp;t=<?= e($t) ?>">+ New <?= e($R['one']) ?></a><?php endif ?>
 </form>
+<?php $sortable = array_key_exists('sort_order', $R['list']); ?>
 <section class="card">
 <?php if (!$list): ?><p class="empty">Nothing here yet.</p><?php else: ?>
-<table class="tbl"><thead><tr><?php foreach ($R['list'] as $l): ?><th><?= e($l) ?></th><?php endforeach ?><?php if (!empty($R['seo_details'])): ?><th>SEO Details</th><?php endif ?><th></th></tr></thead><tbody>
+<table class="tbl<?= $sortable ? ' tbl-sortable' : '' ?>"<?= $sortable ? ' data-table="' . e($t) . '"' : '' ?>><thead><tr><?php if ($sortable): ?><th class="drag-col"></th><?php endif ?><?php foreach ($R['list'] as $l): ?><th><?= e($l) ?></th><?php endforeach ?><?php if (!empty($R['seo_details'])): ?><th>SEO Details</th><?php endif ?><th></th></tr></thead><tbody>
 <?php foreach ($list as $row): ?>
-<tr>
+<tr<?= $sortable ? ' data-id="' . (int)$row['id'] . '"' : '' ?>>
+  <?php if ($sortable): ?><td class="drag-col"><span class="drag-handle" title="Drag to reorder"><span class="drag-dots"></span></span></td><?php endif ?>
 <?php $first = true; foreach ($R['list'] as $k => $l): $v = $row[$k]; ?>
-  <td><?php
-    if ($first) { echo '<a href="/admin/?r=edit&amp;t=' . e($t) . '&amp;id=' . $row['id'] . '">' . e($k === 'slug' ? path_for((string)$v) : $v) . '</a>'; $first = false; }
+  <td<?= $k === 'sort_order' ? ' class="sr-no-cell"' : '' ?>><?php
+    if ($k === 'sort_order') echo (int)$v;
+    elseif ($first) { echo '<a href="/admin/?r=edit&amp;t=' . e($t) . '&amp;id=' . $row['id'] . '">' . e($k === 'slug' ? path_for((string)$v) : $v) . '</a>'; $first = false; }
     elseif ($k === 'status') echo status_pill((string)$v, ['published' => 'Published', 'draft' => 'Draft', 'closed' => 'Closed']);
     elseif (in_array($k, ['featured', 'pmc', 'top'], true)) echo $v ? '✓' : '';
     elseif (in_array($k, ['updated_at', 'created_at'], true)) echo e(ago((string)$v));
@@ -429,7 +433,26 @@ function admin_list(): void
 <?php if (!empty($R['seo_details'])): $seo = seo_report($row, $t); ?>
   <td class="seo-details"><span class="seo-list-score<?= $seo['score'] === null ? ' na' : ($seo['score'] >= 70 ? ' good' : ' low') ?>"><?= $seo['score'] === null ? 'N/A' : $seo['score'] . '/100' ?></span><small>Keyword: <?= e($seo['keyword'] ?: 'Not set') ?></small><small>Schema: <?= e($seo['schema']) ?></small><small>Links: <?= (int)$seo['internal'] ?> internal · <?= (int)$seo['external'] ?> external</small></td>
 <?php endif ?>
-  <td class="acts"><?php if (!empty($R['url'])): ?><a href="<?= e(($R['url'])($row)) ?><?= ($row['status'] ?? 'published') !== 'published' ? '?preview=1' : '' ?>" target="_blank">View ↗</a><?php endif ?></td>
+  <td class="acts">
+<?php if ($t === 'projects'): ?>
+    <div class="row-actions">
+      <a class="icon-action" href="<?= e(($R['url'])($row)) ?><?= ($row['status'] ?? 'published') !== 'published' ? '?preview=1' : '' ?>" target="_blank" aria-label="View project" title="View project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
+      <a class="icon-action" href="/admin/?r=edit&amp;t=projects&amp;id=<?= (int)$row['id'] ?>" aria-label="Edit project" title="Edit project">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+      </a>
+      <form method="post" class="icon-action-form">
+        <?= csrf_field() ?>
+        <button class="icon-action danger" type="submit" name="delete" value="<?= (int)$row['id'] ?>" data-confirm="Delete this project permanently? Its page will stop working." aria-label="Delete project" title="Delete project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></svg>
+        </button>
+      </form>
+    </div>
+<?php elseif (!empty($R['url'])): ?>
+    <a href="<?= e(($R['url'])($row)) ?><?= ($row['status'] ?? 'published') !== 'published' ? '?preview=1' : '' ?>" target="_blank">View ↗</a>
+<?php endif ?>
+  </td>
 </tr>
 <?php endforeach ?>
 </tbody></table><?= $pager ?>
@@ -437,6 +460,23 @@ function admin_list(): void
 </section>
 <?php
     admin_page($R['title'], ob_get_clean(), $t);
+}
+
+function admin_reorder(): void
+{
+    if (!is_post()) json_out(['ok' => false], 405);
+    csrf_check();
+    [$t, $R] = res_or_404();
+    if (!array_key_exists('sort_order', $R['list'])) json_out(['ok' => false, 'error' => 'Not sortable'], 400);
+    $ids = array_values(array_filter(array_map('intval', (array)($_POST['order'] ?? [])), fn($id) => $id > 0));
+    if (!$ids) json_out(['ok' => false, 'error' => 'No order given'], 400);
+    $in = implode(',', $ids);
+    // Use negative temp values to safely swap around the UNIQUE sort_order constraint
+    q("UPDATE {$R['table']} SET sort_order = -ABS(id) WHERE id IN ($in)");
+    $cases = implode(' ', array_map(fn($i, $id) => "WHEN $id THEN " . ($i + 1), array_keys($ids), $ids));
+    q("UPDATE {$R['table']} SET sort_order = CASE id $cases ELSE sort_order END WHERE id IN ($in)");
+    cache_purge_all();
+    json_out(['ok' => true]);
 }
 
 function admin_edit(): void

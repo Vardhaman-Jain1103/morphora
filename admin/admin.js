@@ -110,6 +110,64 @@
     el.addEventListener('input', upd); upd();
   });
 
+  // ---- row drag-and-drop for sortable lists ----
+  const sortTbl = $('table.tbl-sortable[data-table]');
+  if (sortTbl) {
+    const tbody = $('tbody', sortTbl);
+    let dragRow = null;
+
+    $$('.drag-handle', tbody).forEach(handle => {
+      handle.addEventListener('mousedown', () => { handle.closest('tr').draggable = true; });
+    });
+
+    tbody.addEventListener('dragstart', e => {
+      const row = e.target.closest('tr[data-id]');
+      if (!row) { e.preventDefault(); return; }
+      dragRow = row;
+      row.classList.add('row-dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    tbody.addEventListener('dragend', () => {
+      $$('tr[draggable]', tbody).forEach(r => r.removeAttribute('draggable'));
+      $$('.drag-over', tbody).forEach(r => r.classList.remove('drag-over'));
+      if (dragRow) dragRow.classList.remove('row-dragging');
+      dragRow = null;
+    });
+
+    tbody.addEventListener('dragover', e => {
+      e.preventDefault();
+      const row = e.target.closest('tr[data-id]');
+      if (!row || row === dragRow) return;
+      $$('.drag-over', tbody).forEach(r => r !== row && r.classList.remove('drag-over'));
+      row.classList.add('drag-over');
+    });
+
+    tbody.addEventListener('dragleave', e => {
+      const row = e.target.closest('tr[data-id]');
+      if (row && !row.contains(e.relatedTarget)) row.classList.remove('drag-over');
+    });
+
+    tbody.addEventListener('drop', e => {
+      e.preventDefault();
+      const target = e.target.closest('tr[data-id]');
+      if (!target || !dragRow || target === dragRow) return;
+      const rect = target.getBoundingClientRect();
+      if (e.clientY < rect.top + rect.height / 2) target.before(dragRow);
+      else target.after(dragRow);
+      $$('tr[data-id]', tbody).forEach((r, i) => {
+        const cell = $('.sr-no-cell', r);
+        if (cell) cell.textContent = i + 1;
+      });
+      const ids = $$('tr[data-id]', tbody).map(r => r.dataset.id);
+      const fd = new FormData();
+      fd.append('_csrf', CSRF);
+      ids.forEach(id => fd.append('order[]', id));
+      fetch('/admin/?r=reorder&t=' + sortTbl.dataset.table, { method: 'POST', body: fd, credentials: 'same-origin' })
+        .catch(() => {});
+    });
+  }
+
   // ---- SEO previews and focus-keyword analysis ----
   const seoPanel = $('[data-seo-panel]');
   if (seoPanel) {

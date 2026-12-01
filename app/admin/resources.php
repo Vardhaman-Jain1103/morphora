@@ -62,7 +62,7 @@ function resources(): array
         ],
         'project_categories' => [
             'title' => 'Project Categories', 'one' => 'project category', 'table' => 'project_categories', 'order' => 'sort_order, name', 'search' => ['name'],
-            'list' => ['name' => 'Category', 'sort_order' => 'Order'],
+            'list' => ['sort_order' => 'Sr No', 'name' => 'Category'],
             'intro' => 'Manage the categories available in each project. Assign a category from the project editor.',
             'fields' => [
                 'name' => ['Category name', 'text', 'required', 'max' => 100],
@@ -72,7 +72,7 @@ function resources(): array
         ],
         'projects' => [
             'title' => 'Projects', 'one' => 'project', 'table' => 'projects', 'order' => 'sort_order, id', 'search' => ['name', 'city'],
-            'list' => ['name' => 'Project', 'city' => 'City', 'size' => 'Size', 'sort_order' => 'Order', 'status' => 'Status', 'featured' => 'On home', 'pmc' => 'On PMC'],
+            'list' => ['sort_order' => 'Sr No', 'name' => 'Project', 'city' => 'City', 'size' => 'Size', 'status' => 'Status', 'featured' => 'On home', 'pmc' => 'On PMC'],
             'url' => fn($r) => '/portfolio/' . $r['slug'] . '/',
             'seo_details' => true, 'seo_source' => 'summary',
             'fields' => [
@@ -94,7 +94,7 @@ function resources(): array
         ],
         'team' => [
             'title' => 'Team', 'one' => 'team member', 'table' => 'team', 'order' => 'sort_order, id', 'search' => ['name', 'role'],
-            'list' => ['name' => 'Name', 'role' => 'Role', 'status' => 'Status', 'sort_order' => 'Order'],
+            'list' => ['sort_order' => 'Sr No', 'name' => 'Name', 'role' => 'Role', 'status' => 'Status'],
             'url' => fn($r) => '/about/',
             'intro' => 'People shown in the “Our team” section of the About page. Give the founder or CEO a message and they appear only in the top message section, not again in the team grid.',
             'fields' => [
@@ -111,7 +111,7 @@ function resources(): array
         ],
         'testimonials' => [
             'title' => 'Testimonials', 'one' => 'testimonial', 'table' => 'testimonials', 'order' => 'sort_order, id', 'search' => ['name', 'company', 'quote'],
-            'list' => ['name' => 'Client', 'company' => 'Company', 'status' => 'Status', 'sort_order' => 'Order'],
+            'list' => ['sort_order' => 'Sr No', 'name' => 'Client', 'company' => 'Company', 'status' => 'Status'],
             'url' => fn($r) => '/about/',
             'intro' => 'Client quotes shown below the office floor plan on the homepage. Only use real quotes, with the client’s permission.',
             'fields' => [
