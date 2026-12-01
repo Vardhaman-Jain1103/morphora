@@ -95,7 +95,7 @@ function resources(): array
             'title' => 'Team', 'one' => 'team member', 'table' => 'team', 'order' => 'sort_order, id', 'search' => ['name', 'role'],
             'list' => ['name' => 'Name', 'role' => 'Role', 'status' => 'Status', 'sort_order' => 'Order'],
             'url' => fn($r) => '/about/',
-            'intro' => 'People shown in the “Our team” section of the About page. Give one person (usually the founder) a message and it appears as the “Founder’s message” section.',
+            'intro' => 'People shown in the “Our team” section of the About page. Give the founder or CEO a message and they appear only in the top message section, not again in the team grid.',
             'fields' => [
                 'name' => ['Name', 'text', 'required'],
                 'role' => ['Role / title', 'text', 'required', 'help' => 'For example “Founder & Principal Designer”.'],

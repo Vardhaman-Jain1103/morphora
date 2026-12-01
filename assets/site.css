@@ -851,7 +851,15 @@ body.lock .cb{display:none}
 .tm-in{display:inline-block;margin-top:12px;font-size:13px;border-bottom:1px solid currentColor;transition:color .3s}
 .tm-in:hover{color:var(--plum)}
 .tm .ini{font-size:clamp(36px,4vw,56px)}
-.testi-grid{columns:3 300px;column-gap:24px}
+.testi-slider{position:relative}
+.testi-grid{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;padding:4px 0 10px}
+.testi-grid::-webkit-scrollbar{display:none}
+.testi-grid .tq{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;margin:0}
+.testi-nav{position:absolute;z-index:2;top:50%;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--char);display:grid;place-items:center;font-size:18px;box-shadow:0 10px 28px rgba(21,18,21,.12);transform:translateY(-50%);transition:background .3s,color .3s,border-color .3s}
+.testi-nav:hover{background:var(--plum);border-color:var(--plum);color:#fff}
+.testi-prev{left:-22px}
+.testi-next{right:-22px}
+.testi-nav:disabled{opacity:.35;pointer-events:none}
 .testi-empty{max-width:760px;padding:20px 24px;border:1px solid var(--line);border-radius:6px;color:var(--mut);background:var(--stone);font-size:15px}
 .tq{break-inside:avoid;margin:0 0 24px;background:var(--stone);border-radius:6px;padding:30px 30px 26px}
 .tq-mark{display:block;height:30px;font-family:var(--disp);font-size:72px;line-height:.9;color:var(--plum)}
@@ -862,5 +870,6 @@ body.lock .cb{display:none}
 .tq figcaption b{display:block;font-weight:500}
 .tq figcaption div span{display:block;font-size:13.5px;color:var(--mut)}
 @media (max-width:1000px){.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.testi-grid .tq{flex-basis:calc((100% - 24px)/2)}}
 @media (max-width:900px){.founder-grid,.vm-grid{grid-template-columns:1fr;gap:40px}.founder-ph{max-width:420px}}
-@media (max-width:600px){.founder-msg{padding-left:20px}.founder-sign{padding-left:22px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.tm h3{font-size:18px}}
+@media (max-width:600px){.founder-msg{padding-left:20px}.founder-sign{padding-left:22px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.tm h3{font-size:18px}.testi-grid{gap:16px}.testi-grid .tq{flex-basis:88%}.testi-nav{top:auto;bottom:-54px;transform:none;width:40px;height:40px}.testi-prev{left:0}.testi-next{left:48px}.testi{padding-bottom:96px}}

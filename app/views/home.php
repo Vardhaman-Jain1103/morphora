@@ -13,7 +13,7 @@
           <ul class="hx-proof" aria-label="Delivery highlights">
             <li><strong>60</strong><span>days to handover</span></li>
             <li><strong>150+</strong><span>offices delivered</span></li>
-            <li><strong>vastu+</strong><span>compliant design</span></li>
+            <li><strong>Vastu+</strong><span>compliant design</span></li>
             <li><strong>100%</strong><span>snag free office</span></li>
           </ul>
         </div>

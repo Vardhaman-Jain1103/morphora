@@ -193,10 +193,15 @@ function initials(string $name): string
 /** Settings that may contain <em> (to colour words purple) and line breaks; everything else is escaped. */
 function rich_setting(string $k, string $default): string { return strip_tags(setting($k, $default), '<em><strong><br>'); }
 
+function founder_member(): ?array
+{
+    foreach (team_list() as $t) if (trim((string)$t['message']) !== '') return $t;
+    return null;
+}
+
 function sc_founder(array $o): string
 {
-    $m = null;
-    foreach (team_list() as $t) if (trim((string)$t['message']) !== '') { $m = $t; break; }
+    $m = founder_member();
     if (!$m) return '';
     $ph = $m['photo'] !== ''
         ? '<img src="' . e($m['photo']) . '" alt="' . e($m['name'] . ', ' . $m['role']) . '" loading="lazy">'
@@ -216,9 +221,11 @@ function sc_vision(array $o): string
 function sc_team(array $o): string
 {
     $list = team_list();
-    if (!$list) return '';
+    $founder = founder_member();
     $cards = '';
+    $founderId = $founder['id'] ?? null;
     foreach ($list as $t) {
+        if ($founderId !== null && (string)$t['id'] === (string)$founderId) continue;
         $ph = $t['photo'] !== '' ? '<img src="' . e($t['photo']) . '" alt="' . e($t['name'] . ', ' . $t['role']) . '" loading="lazy">' : '<span class="ini" aria-hidden="true">' . e(initials($t['name'])) . '</span>';
         $cards .= '      <article class="tm rv"><div class="ph">' . $ph . '</div><h3>' . e($t['name']) . '</h3><span class="mono">' . e($t['role']) . '</span>'
             . (trim((string)$t['bio']) !== '' ? '<p>' . e($t['bio']) . '</p>' : '')
@@ -230,6 +237,7 @@ function sc_team(array $o): string
             schema_add($person);
         }
     }
+    if ($cards === '') return '';
     return "<section class=\"sec team\" id=\"team\">\n  <div class=\"wrap\">\n    <div class=\"sec-head\"><div><span class=\"mono lbl\">" . ($o['label'] ?? '( Our team )') . '</span><h2 class="disp">' . ($o['h2'] ?? 'The people behind <em>your office.</em>') . "</h2></div></div>\n    <div class=\"team-grid\">\n{$cards}    </div>\n  </div>\n</section>";
 }
 
@@ -248,7 +256,7 @@ function sc_testimonials(array $o): string
         $ph = $t['photo'] !== '' ? '<img src="' . e($t['photo']) . '" alt="" loading="lazy">' : '<span class="ini" aria-hidden="true">' . e(initials($t['name'])) . '</span>';
         $q .= '      <figure class="tq rv"><span class="tq-mark" aria-hidden="true">“</span><blockquote>' . paras((string)$t['quote']) . '</blockquote><figcaption>' . $ph . '<div><b>' . e($t['name']) . '</b>' . ($who !== '' ? '<span>' . e($who) . '</span>' : '') . "</div></figcaption></figure>\n";
     }
-    return "<section class=\"sec alt testi\" id=\"testimonials\">\n  <div class=\"wrap\">\n    {$head}\n    <div class=\"testi-grid\">\n{$q}    </div>\n  </div>\n</section>";
+    return "<section class=\"sec alt testi\" id=\"testimonials\">\n  <div class=\"wrap\">\n    {$head}\n    <div class=\"testi-slider\" role=\"region\" aria-label=\"Client testimonials\">\n      <button type=\"button\" class=\"testi-nav testi-prev\" aria-label=\"Previous testimonial\">←</button>\n      <div class=\"testi-grid\">\n{$q}      </div>\n      <button type=\"button\" class=\"testi-nav testi-next\" aria-label=\"Next testimonial\">→</button>\n    </div>\n  </div>\n</section>";
 }
 
 /** Replace <!--sc:name {json}--> markers in stored HTML with live sections. */

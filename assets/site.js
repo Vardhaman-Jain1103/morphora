@@ -19,6 +19,28 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeLb(); } });
   addEventListener('resize', () => { if (innerWidth > 1000 && mnav && mnav.classList.contains('open')) setMenu(false); });
 
+  // ---- client testimonials: horizontal, touch-scrollable card slider ----
+  $$('.testi-slider').forEach(slider => {
+    const grid = slider.querySelector('.testi-grid');
+    const prev = slider.querySelector('.testi-prev');
+    const next = slider.querySelector('.testi-next');
+    if (!grid || !prev || !next) return;
+    const step = () => {
+      const card = grid.querySelector('.tq');
+      if (!card) return 0;
+      return card.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).gap || '0');
+    };
+    const update = () => {
+      prev.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2;
+    };
+    prev.addEventListener('click', () => grid.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => grid.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
+    grid.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+
   // ---- sticky header: always on screen, turns solid after 40px ----
   function onHdr() { hdr.classList.toggle('solid', scrollY > 40); }
   if (hdr) { addEventListener('scroll', onHdr, { passive: true }); onHdr(); }
