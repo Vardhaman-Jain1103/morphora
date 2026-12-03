@@ -308,8 +308,9 @@ function sc_vision(array $o): string
     $vision = rich_setting('about_vision', '');
     $mission = rich_setting('about_mission', '');
     if ($vision === '' && $mission === '') return '';
-    $side = $mission !== '' ? "\n    <div class=\"vm-side rv\"><span class=\"mono lbl\">Our mission</span><p>{$mission}</p></div>" : '';
-    return "<section class=\"sec vm\" id=\"vision\">\n  <div class=\"wrap vm-grid\">\n    <div><span class=\"mono lbl\">" . ($o['label'] ?? '( Vision &amp; mission )') . '</span>' . ($vision !== '' ? "<p class=\"vm-statement disp\"><span class=\"mono lbl\">Our vision</span>{$vision}</p>" : '') . "</div>{$side}\n  </div>\n</section>";
+    $visual = '<figure class="vm-image"><img src="/media/2025/10/office-interior-design-santacruz-mumbai-grovalue09-3-1024x683.jpg" alt="Colorful office lounge designed for collaboration" loading="lazy"></figure>';
+    $side = $mission !== '' ? "\n    <div class=\"vm-mission rv\"><span class=\"mono vm-label\">Our mission</span><p>{$mission}</p></div>" : '';
+    return "<section class=\"sec vm\" id=\"vision\">\n  <div class=\"wrap vm-grid\">\n    <div class=\"vm-vision\"><span class=\"mono lbl\">" . ($o['label'] ?? '( Vision &amp; mission )') . '</span>' . ($vision !== '' ? "<p class=\"vm-statement disp\"><span class=\"mono lbl\">Our vision</span>{$vision}</p>" : '') . "</div>{$visual}{$side}\n  </div>\n</section>";
 }
 
 function sc_team(array $o): string
