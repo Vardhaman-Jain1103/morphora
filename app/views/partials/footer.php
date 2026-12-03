@@ -21,7 +21,7 @@ $mail = setting('email', 'hello@morphoraspaces.com');
           <div><span class="mono">Head office</span><address><?= e(setting('address_head')) ?></address><a class="map" href="https://www.google.com/maps/place/Morphora+Spaces/@19.2035213,72.9539775,17z" target="_blank" rel="noopener">Get directions ↗</a></div>
           <div><span class="mono">Registered office</span><address><?= e(setting('address_reg')) ?></address><a class="map" href="https://maps.google.com/?q=Dev+Corpora+Cadbury+junction+Eastern+Express+Hwy+Thane+400601" target="_blank" rel="noopener">Get directions ↗</a></div>
         </div>
-        <div><span class="mono">We work in</span><p class="cities">Mumbai · Thane · Pune · Ahmedabad · Bengaluru · Delhi · Hyderabad · <a href="/locations/" style="color:var(--plum-l)">all locations</a></p></div>
+        <div><span class="mono">We work in</span><p class="cities">Mumbai · Thane · Pune · Jaipur · Ahmedabad · Bengaluru · Delhi · Hyderabad · <a href="/locations/" style="color:var(--plum-l)">all locations</a></p></div>
       </div>
       </div>
       <form class="cform" id="cform" method="post" action="/api/enquiry/" novalidate>
@@ -61,7 +61,7 @@ $mail = setting('email', 'hello@morphoraspaces.com');
       <div><span class="mono">Company</span><a href="/about/">About us</a><a href="/portfolio/">Portfolio</a><a href="/resources/">Resources</a><a href="/careers/">Careers</a><a href="/contact/">Contact us</a></div>
       <div><span class="mono">Services</span><a href="/design-and-build/">Design &amp; Build</a><a href="/real-estate/">Real Estate Advisory</a><a href="/pmc/">Project Management</a></div>
       <div><span class="mono">Locations</span><a href="/office-interior-designer-in-mumbai/">Mumbai</a><a href="/office-interior-designer-in-thane/">Thane</a><a href="/office-interior-designer-in-pune/">Pune</a><a href="/office-interior-designer-in-bengaluru/">Bengaluru</a></div>
-      <div><span class="mono">&nbsp;</span><a href="/office-interior-designer-in-ahmedabad/">Ahmedabad</a><a href="/office-interior-designer-in-delhi/">Delhi</a><a href="/office-interior-designer-in-hyderabad/">Hyderabad</a><a href="/locations/">All locations →</a></div>
+      <div><span class="mono">&nbsp;</span><a href="/office-interior-designer-in-ahmedabad/">Ahmedabad</a><a href="/office-interior-designer-in-jaipur/">Jaipur</a><a href="/office-interior-designer-in-delhi/">Delhi</a><a href="/office-interior-designer-in-hyderabad/">Hyderabad</a><a href="/locations/">All locations →</a></div>
     </div>
     <div class="legal mono"><span>© <span id="yr"><?= date('Y') ?></span> <?= e(setting('site_name', 'Morphora Spaces')) ?></span><span><a href="/privacy-policy/">Privacy</a> · <a href="/terms-and-conditions/">Terms</a></span></div>
   </div>

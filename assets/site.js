@@ -357,7 +357,7 @@
 
   // ---- chat assistant (bottom-right on every page): asks a few questions, then hands off to WhatsApp ----
   // Options mirror the enquiry form in partials/footer.html - keep the two lists in sync.
-  const CB_CITIES = ['Mumbai', 'Thane', 'Pune', 'Ahmedabad', 'Bengaluru'];
+  const CB_CITIES = ['Mumbai', 'Thane', 'Pune', 'Jaipur', 'Ahmedabad', 'Bengaluru'];
   const CB_SERVICES = ['Office design & build', 'Finding office space', 'Project management', 'Not sure yet'];
   const CB_SIZES = ['Under 2,000 sq ft', '2,000 – 5,000 sq ft', '5,000 – 10,000 sq ft', '10,000 – 25,000 sq ft', 'Over 25,000 sq ft'];
   const cb = document.createElement('div'); cb.className = 'cb';

@@ -16,8 +16,9 @@
  *  12 - Normalize content order values and prevent duplicate positions.
  *  13 - Add hero image field to pages.
  *  14 - Publish the supplied 2026 privacy policy.
+ *  15 - Promote Jaipur as a top city.
  */
-const DB_VERSION = 14;
+const DB_VERSION = 15;
 
 function migrate(): void
 {
@@ -32,6 +33,7 @@ function migrate(): void
         seo_columns();
         role_columns();
         pages_hero_column();
+        if (val("SHOW COLUMNS FROM cities LIKE 'top'")) q('UPDATE cities SET top=1 WHERE slug="jaipur"');
         $seed = seed_data();
         about_seed($seed);
         privacy_policy_update();
