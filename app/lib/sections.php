@@ -232,6 +232,10 @@ function sc_map(array $o): string
             $textX = 12;
             $textY = 18;
             $anchor = 'start';
+        } elseif ($city['slug'] === 'pune') {
+            $textX = 14;
+            $textY = 30;
+            $anchor = 'start';
         } elseif ($city['slug'] === 'chennai') {
             $textY = 10;
         }
