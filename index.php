@@ -7,6 +7,7 @@
  */
 require __DIR__ . '/app/bootstrap.php';
 migrate();
+const MORPHORA_LAUNCH_AT = '2026-12-04T05:30:00+05:30';
 
 $uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
 $qs = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
@@ -21,6 +22,15 @@ if ($isGet && strpos($uri, '/api/') !== 0) {
     if ($clean !== $uri) redirect($clean . $qs, 301);
 }
 $path = trim($uri, '/');
+
+// Keep public pages behind the launch page until the scheduled IST launch time.
+$launchAllowedPaths = ['launch', 'robots.txt', 'sitemap.xml'];
+$launchPending = new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata')) < new DateTimeImmutable(MORPHORA_LAUNCH_AT);
+if ($launchPending && !in_array($path, $launchAllowedPaths, true) && strpos($path, 'api/') !== 0) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('X-LiteSpeed-Cache-Control: no-cache');
+    redirect('/launch/', 302);
+}
 
 /* ------------------------------------------------------------ routes */
 try {
@@ -113,7 +123,7 @@ function route_home(): void
 function route_launch(): void
 {
     cache_public();
-    $launchAt = '2026-12-04T05:30:00+05:30';
+    $launchAt = MORPHORA_LAUNCH_AT;
     $scriptVersion = @filemtime(ROOT . '/assets/launch.js') ?: 1;
     page_out('launch', ['launchAt' => $launchAt], [
         'title' => 'Website launch countdown | ' . setting('site_name', 'Morphora Spaces'),
