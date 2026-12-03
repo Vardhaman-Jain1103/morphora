@@ -32,7 +32,39 @@ function pmc_projects_list(): array
 {
     return rows('SELECT p.*, pc.name AS category_name FROM projects p LEFT JOIN project_categories pc ON pc.id = p.category_id WHERE p.status="published" AND p.pmc=1 ORDER BY p.sort_order, p.id');
 }
+const MAP_CITY_LIMIT = 11;
 function cities_count(): int { static $n; return $n ??= (int)val('SELECT COUNT(*) FROM cities WHERE status="published"'); }
+
+function city_map_catalog(): array
+{
+    static $cities;
+    if ($cities === null) {
+        $file = APP . '/database/city-map-coordinates.json';
+        $json = file_get_contents($file);
+        if ($json === false || !is_array($cities = json_decode($json, true))) {
+            throw new RuntimeException('The city map coordinate catalog is missing or invalid.');
+        }
+    }
+    return $cities;
+}
+
+function city_map_position(array $city): ?array
+{
+    $lat = trim((string)($city['map_lat'] ?? ''));
+    $lng = trim((string)($city['map_lng'] ?? ''));
+    if ($lat !== '' || $lng !== '') {
+        $coords = [$lat, $lng];
+    } else {
+        $coords = city_map_catalog()[$city['slug']] ?? null;
+        if (!is_array($coords) || count($coords) !== 2) return null;
+    }
+    [$lat, $lng] = $coords;
+    if (!is_numeric($lat) || !is_numeric($lng) || (float)$lat < -90 || (float)$lat > 90 || (float)$lng < -180 || (float)$lng > 180) return null;
+    $x = (($lng - 68.184010) / (97.418146 - 68.184010)) * 611.85999;
+    $y = 854.9767471843543 - 22.357116269051843 * $lat;
+    if ($x < 0 || $x > 612 || $y < 0 || $y > 696) return null;
+    return ['x' => $x, 'y' => $y];
+}
 
 /* ----------------------------------------------------------- building blocks */
 function crumbs_html(array $items): string
@@ -174,7 +206,51 @@ function sc_map(array $o): string
 {
     $f = APP . '/views/partials/india-map.html';
     if (!is_file($f)) return '';
-    return strtr((string)file_get_contents($f), ['{{label}}' => $o['label'] ?? '( Pan-India )', '{{count}}' => (string)cities_count()]);
+    $cities = rows('SELECT slug, name, map_lat, map_lng FROM cities WHERE status="published" AND top=1 ORDER BY name LIMIT ' . MAP_CITY_LIMIT);
+    $list = $arcs = $pins = '';
+    $number = 0;
+    foreach ($cities as $i => $city) {
+        $position = city_map_position($city);
+        if ($position === null) {
+            error_log('Top city has no valid map coordinates: ' . $city['slug']);
+            continue;
+        }
+        $slug = e($city['slug']);
+        $name = e($city['name']);
+        $x = number_format($position['x'], 1, '.', '');
+        $y = number_format($position['y'], 1, '.', '');
+        $hq = $city['slug'] === 'thane';
+        $label = $hq ? 'HQ' : sprintf('%02d', ++$number);
+        $class = $hq ? 'pin hq' : 'pin';
+        $textX = $position['x'] > 480 ? -12 : 12;
+        $textY = 4;
+        $anchor = $textX < 0 ? 'end' : 'start';
+        if ($hq || in_array($city['slug'], ['jaipur', 'ahmedabad', 'bengaluru'], true)) {
+            $textX = -12;
+            $anchor = 'end';
+        } elseif ($city['slug'] === 'mumbai') {
+            $textX = 12;
+            $textY = 18;
+            $anchor = 'start';
+        } elseif ($city['slug'] === 'chennai') {
+            $textY = 10;
+        }
+        $studioLabel = $hq ? '<text class="sub" x="' . $textX . '" y="' . ($textY + 15) . '" text-anchor="' . $anchor . '">Our studio</text>' : '';
+        $list .= '<li><a href="/office-interior-designer-in-' . $slug . '/" data-city="' . $slug . '"><b>' . $label . '</b><span>' . $name . ($hq ? ' <small>Our studio</small>' : '') . '</span><i>↗</i></a></li>';
+        $pins .= '<a class="' . $class . '" href="/office-interior-designer-in-' . $slug . '/" data-city="' . $slug . '" style="--i:' . $i . '" aria-label="' . $name . '"><g transform="translate(' . $x . ' ' . $y . ')"><circle class="ring" r="' . ($hq ? '9' : '6') . '"/><circle class="dot" r="' . ($hq ? '6' : '4') . '"/><text x="' . $textX . '" y="' . $textY . '" text-anchor="' . $anchor . '">' . $name . '</text>' . $studioLabel . '</g></a>';
+        if (!$hq) {
+            $controlX = number_format((100.5 + $position['x']) / 2, 1, '.', '');
+            $controlY = number_format((426.9 + $position['y']) / 2 - 18, 1, '.', '');
+            $arcs .= '<path data-city="' . $slug . '" d="M100.5 426.9Q' . $controlX . ' ' . $controlY . ' ' . $x . ' ' . $y . '" pathLength="1" style="--i:' . $i . '"/>';
+        }
+    }
+    return strtr((string)file_get_contents($f), [
+        '{{label}}' => $o['label'] ?? '( Pan-India )',
+        '{{count}}' => (string)cities_count(),
+        '{{cities}}' => $list,
+        '{{arcs}}' => $arcs,
+        '{{pins}}' => $pins,
+    ]);
 }
 
 /* ------------------------------------------------------------ about page */

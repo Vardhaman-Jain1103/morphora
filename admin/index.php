@@ -536,6 +536,27 @@ function admin_edit(): void
         if (isset($data['slug']) && !$errors) {
             if ((int)val("SELECT COUNT(*) FROM {$R['table']} WHERE slug = ? AND id <> ?", [$data['slug'], $id])) $errors[] = 'Another ' . $R['one'] . ' already uses that URL.';
         }
+        if ($t === 'cities' && !$errors) {
+            $lat = trim((string)($data['map_lat'] ?? ''));
+            $lng = trim((string)($data['map_lng'] ?? ''));
+            if (($lat === '') !== ($lng === '')) {
+                $errors[] = 'Enter both map latitude and longitude.';
+            } elseif ($lat !== '' && (!is_numeric($lat) || !is_numeric($lng) || (float)$lat < -90 || (float)$lat > 90 || (float)$lng < -180 || (float)$lng > 180)) {
+                $errors[] = 'Map latitude must be between -90 and 90, and longitude between -180 and 180.';
+            }
+            $data['map_lat'] = $lat === '' ? null : $lat;
+            $data['map_lng'] = $lng === '' ? null : $lng;
+            if (!empty($data['top'])) {
+                if (!$rec || empty($rec['top'])) {
+                    if ((int)val('SELECT COUNT(*) FROM cities WHERE top=1 AND id <> ?', [$id]) >= MAP_CITY_LIMIT) {
+                        $errors[] = 'You can select up to ' . MAP_CITY_LIMIT . ' top cities.';
+                    }
+                }
+                if (!$errors && city_map_position(['slug' => (string)$data['slug'], 'map_lat' => $lat, 'map_lng' => $lng]) === null) {
+                    $errors[] = 'This city needs map coordinates inside the India map. Enter valid map latitude and longitude to mark it as a top city.';
+                }
+            }
+        }
         if ($t === 'redirects') {
             $data['from_path'] = '/' . trim(parse_url($data['from_path'], PHP_URL_PATH) ?: '', '/') . '/';
             if ($data['from_path'] === '//') $errors[] = 'Enter the old URL path.';

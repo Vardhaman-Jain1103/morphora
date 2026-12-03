@@ -17,8 +17,9 @@
  *  13 - Add hero image field to pages.
  *  14 - Publish the supplied 2026 privacy policy.
  *  15 - Promote Jaipur as a top city.
+ *  16 - Add map coordinates for custom cities.
  */
-const DB_VERSION = 15;
+const DB_VERSION = 16;
 
 function migrate(): void
 {
@@ -33,6 +34,7 @@ function migrate(): void
         seo_columns();
         role_columns();
         pages_hero_column();
+        city_map_coordinate_columns();
         if (val("SHOW COLUMNS FROM cities LIKE 'top'")) q('UPDATE cities SET top=1 WHERE slug="jaipur"');
         $seed = seed_data();
         about_seed($seed);
@@ -49,6 +51,21 @@ function migrate(): void
     } catch (Throwable $e) {
         error_log('Morphora migration failed: ' . $e->getMessage());
         if (cfg('debug')) throw $e;
+    }
+}
+
+function city_map_coordinate_columns(): void
+{
+    $columns = [
+        'map_lat' => 'DECIMAL(9,6) NULL',
+        'map_lng' => 'DECIMAL(9,6) NULL',
+    ];
+    foreach ($columns as $column => $definition) {
+        $exists = (int)val(
+            'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = "cities" AND COLUMN_NAME = ?',
+            [$column]
+        );
+        if (!$exists) db()->exec("ALTER TABLE cities ADD COLUMN {$column} {$definition}");
     }
 }
 

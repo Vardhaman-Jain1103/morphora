@@ -114,6 +114,8 @@ CREATE TABLE IF NOT EXISTS cities (
   slug VARCHAR(190) NOT NULL UNIQUE,
   name VARCHAR(100) NOT NULL,
   top TINYINT(1) NOT NULL DEFAULT 0,
+  map_lat DECIMAL(9,6) NULL,
+  map_lng DECIMAL(9,6) NULL,
   status ENUM('draft','published') NOT NULL DEFAULT 'published',
   lead TEXT NULL,                     -- optional: replaces the standard intro line
   body MEDIUMTEXT NULL,               -- optional: extra local content shown on the page
