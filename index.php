@@ -27,6 +27,7 @@ try {
     if ($path === '') route_home();
     elseif ($path === 'sitemap.xml') route_sitemap();
     elseif ($path === 'robots.txt') route_robots();
+    elseif ($path === 'launch') route_launch();
     elseif ($path === 'api/enquiry') api_enquiry();
     elseif ($path === 'api/apply') api_apply();
     elseif ($path === 'portfolio') route_portfolio();
@@ -107,6 +108,20 @@ function route_home(): void
     $photos = json_encode($zonePhotos, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
     $script = '<script>window.HOME_ZONE_PHOTOS=' . $photos . ';</script>' . (string)@file_get_contents(APP . '/views/partials/home-script.html');
     page_out('home', ['clientLogos' => $clientLogos], meta_from_page($pg, '/', ['scripts' => $script]));
+}
+
+function route_launch(): void
+{
+    cache_public();
+    $launchAt = '2026-12-04T05:30:00+05:30';
+    $scriptVersion = @filemtime(ROOT . '/assets/launch.js') ?: 1;
+    page_out('launch', ['launchAt' => $launchAt], [
+        'title' => 'Website launch countdown | ' . setting('site_name', 'Morphora Spaces'),
+        'desc' => 'Our new website launches on 4 December 2026 at 5:30 AM IST.',
+        'path' => '/launch/',
+        'robots' => 'noindex,follow',
+        'scripts' => '<script src="/assets/launch.js?v=' . $scriptVersion . '" defer></script>',
+    ]);
 }
 
 /** Fixed pages stored in the database: about, services, contact, legal … (and redirects / 404 for unknown paths). */

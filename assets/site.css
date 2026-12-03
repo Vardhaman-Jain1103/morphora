@@ -92,6 +92,23 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .pill-img img{width:100%;height:100%;object-fit:cover}
 /* expanding image */
 /* home hero: headline on the left, photo on the right; on scroll the photo grows to full screen */
+.launch-page{position:relative;min-height:100svh;display:grid;place-items:center;padding:120px 24px 72px;overflow:hidden}
+.launch-inner{position:relative;z-index:1;width:min(860px,100%);text-align:center}
+.launch-kicker{display:inline-block;color:var(--plum);letter-spacing:.16em}
+.launch-page h1{max-width:840px;margin:24px auto 18px;font-size:clamp(42px,7.2vw,88px);line-height:1.04}
+.launch-intro{font-size:clamp(16px,2vw,20px);color:var(--mut)}
+.launch-clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);max-width:720px;margin:42px auto 0}
+.launch-unit{padding:clamp(16px,3vw,28px) 8px;border:1px solid var(--line);border-radius:8px;background:rgba(245,242,236,.86)}
+.launch-unit span{display:block;font:300 clamp(32px,6.5vw,68px)/1 var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.launch-unit small{display:block;margin-top:12px;color:var(--mut);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.launch-date{margin-top:24px;color:var(--mut);font-size:12px;letter-spacing:.08em}
+.launch-live{margin-top:42px}
+.launch-live[hidden],.launch-clock[hidden]{display:none}
+.launch-live h2{font-size:clamp(42px,7vw,76px)}
+.launch-live p{margin:14px 0 24px;color:var(--mut)}
+.launch-button{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;background:var(--char);color:var(--stone);font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .3s}
+.launch-button:hover{background:var(--plum)}
+@media (max-width:600px){.launch-page{padding:110px 18px 56px}.launch-clock{margin-top:32px}.launch-unit{padding:18px 4px}.launch-unit small{font-size:9px;letter-spacing:.08em}}
 .hx{position:relative;z-index:1;height:210vh}
 .hx .stick{position:sticky;top:0;height:100vh;overflow:hidden;background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-position:left center}
 .hx-text{position:relative;z-index:1;padding-top:128px;will-change:transform}
