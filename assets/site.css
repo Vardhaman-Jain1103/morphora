@@ -9,26 +9,9 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);background-color:var(--stone);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"),radial-gradient(ellipse 100% 65% at 0% 0%,rgba(200,165,90,.14),transparent 60%),radial-gradient(ellipse 70% 60% at 100% 0%,rgba(132,34,162,.08),transparent 60%),radial-gradient(ellipse 80% 60% at 100% 100%,rgba(176,141,87,.1),transparent 60%),radial-gradient(ellipse 60% 60% at 0% 100%,rgba(132,34,162,.06),transparent 60%),radial-gradient(ellipse 60% 60% at 50% 50%,rgba(245,242,236,.35),transparent 70%);background-size:300px 300px,auto,auto,auto,auto,auto;background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-attachment:scroll,fixed,fixed,fixed,fixed,fixed;color:var(--char);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
-/* 1. Circles & Spheres - LEFT */
-.hx{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Ccircle cx='40' cy='50' r='25'/%3E%3Ccircle cx='40' cy='50' r='18'/%3E%3Ccircle cx='40' cy='50' r='10'/%3E%3Ccircle cx='80' cy='100' r='22'/%3E%3Ccircle cx='80' cy='100' r='16'/%3E%3Ccircle cx='80' cy='100' r='8'/%3E%3Ccircle cx='35' cy='160' r='20'/%3E%3Ccircle cx='35' cy='160' r='14'/%3E%3Ccircle cx='75' cy='210' r='24'/%3E%3Ccircle cx='75' cy='210' r='17'/%3E%3Ccircle cx='75' cy='210' r='9'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
-/* 2. Triangles & Pyramids - RIGHT */
-.manifesto{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Cpolygon points='150,30 180,80 120,80'/%3E%3Cpolygon points='150,45 170,75 130,75'/%3E%3Cpolygon points='120,120 160,180 80,180'/%3E%3Cpolygon points='120,135 155,175 85,175'/%3E%3Cpolygon points='145,210 185,270 105,270'/%3E%3Cpolygon points='145,225 180,265 110,265'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:right center}
-/* 3. Hexagons - LEFT */
-.plan{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Cpolygon points='50,20 70,30 70,50 50,60 30,50 30,30'/%3E%3Cpolygon points='50,35 65,43 65,55 50,63 35,55 35,43'/%3E%3Cpolygon points='70,100 95,115 95,145 70,160 45,145 45,115'/%3E%3Cpolygon points='70,120 90,133 90,153 70,166 50,153 50,133'/%3E%3Cpolygon points='45,210 70,225 70,255 45,270 20,255 20,225'/%3E%3Cpolygon points='45,230 65,243 65,263 45,276 25,263 25,243'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
-/* 4. Diamonds & Stars - RIGHT */
-.client-logos{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Cpolygon points='150,20 170,50 150,80 130,50'/%3E%3Cpolygon points='150,35 165,60 150,80 135,60'/%3E%3Cpolygon points='120,130 150,160 120,190 90,160'/%3E%3Cpolygon points='120,145 145,170 120,190 95,170'/%3E%3Cpolygon points='145,220 180,250 145,280 110,250'/%3E%3Cpolygon points='145,235 175,260 145,280 115,260'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:right center}
-/* 5. Waves & Curves - LEFT */
-.why{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Cpath d='M20 60 Q50 40, 80 60 T 140 60'/%3E%3Cpath d='M20 70 Q50 50, 80 70 T 140 70'/%3E%3Cpath d='M15 130 Q45 110, 75 130 T 135 130'/%3E%3Cpath d='M15 145 Q45 125, 75 145 T 135 145'/%3E%3Cpath d='M25 210 Q55 190, 85 210 T 145 210'/%3E%3Cpath d='M25 225 Q55 205, 85 225 T 145 225'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
-/* 6. Grids & Squares - RIGHT */
-.nums{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Crect x='120' y='30' width='35' height='35'/%3E%3Crect x='120' y='30' width='25' height='25'/%3E%3Crect x='170' y='30' width='35' height='35'/%3E%3Crect x='170' y='30' width='25' height='25'/%3E%3Crect x='120' y='100' width='40' height='40'/%3E%3Crect x='120' y='100' width='28' height='28'/%3E%3Crect x='175' y='100' width='40' height='40'/%3E%3Crect x='175' y='100' width='28' height='28'/%3E%3Crect x='125' y='190' width='38' height='38'/%3E%3Crect x='125' y='190' width='26' height='26'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:right center}
-/* 7. Lines & Stripes - LEFT */
-.blog{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='1.2' fill='none'%3E%3Cline x1='20' y1='40' x2='100' y2='40'/%3E%3Cline x1='25' y1='55' x2='95' y2='55'/%3E%3Cline x1='20' y1='70' x2='100' y2='70'/%3E%3Cline x1='30' y1='130' x2='90' y2='130'/%3E%3Cline x1='28' y1='150' x2='92' y2='150'/%3E%3Cline x1='25' y1='170' x2='95' y2='170'/%3E%3Cline x1='35' y1='230' x2='85' y2='230'/%3E%3Cline x1='30' y1='250' x2='90' y2='250'/%3E%3Cline x1='20' y1='270' x2='100' y2='270'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
-/* 8. Polygons & Connections - RIGHT */
-.hz{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Ccircle cx='150' cy='40' r='12'/%3E%3Ccircle cx='120' cy='65' r='10'/%3E%3Ccircle cx='180' cy='65' r='10'/%3E%3Cline x1='150' y1='52' x2='120' y2='65'/%3E%3Cline x1='150' y1='52' x2='180' y2='65'/%3E%3Ccircle cx='140' cy='140' r='14'/%3E%3Ccircle cx='110' cy='165' r='11'/%3E%3Ccircle cx='170' cy='165' r='11'/%3E%3Cline x1='140' y1='154' x2='110' y2='165'/%3E%3Cline x1='140' y1='154' x2='170' y2='165'/%3E%3Ccircle cx='155' cy='240' r='13'/%3E%3Ccircle cx='125' cy='260' r='10'/%3E%3Ccircle cx='185' cy='260' r='10'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:right center}
-/* 9. Dots Pattern - Fallback */
-.proc,.expand,.faq,.sec.alt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0' fill='rgba(21,18,21,.12)'%3E%3Ccircle cx='30' cy='40' r='5'/%3E%3Ccircle cx='60' cy='55' r='4'/%3E%3Ccircle cx='25' cy='85' r='5.5'/%3E%3Ccircle cx='70' cy='100' r='4.5'/%3E%3Ccircle cx='40' cy='140' r='5'/%3E%3Ccircle cx='65' cy='160' r='4'/%3E%3Ccircle cx='30' cy='190' r='5.5'/%3E%3Ccircle cx='75' cy='210' r='4.5'/%3E%3Ccircle cx='50' cy='250' r='5'/%3E%3Ccircle cx='65' cy='270' r='4'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
-/* 10. Organic Blobs - Testimonials */
-section.testimonials{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg stroke='rgba(21,18,21,.14)' stroke-width='0.9' fill='none'%3E%3Cpath d='M30 50 Q40 30, 60 40 Q70 50, 65 70 Q50 80, 35 70 Q20 60, 30 50'/%3E%3Cpath d='M50 120 Q65 100, 85 110 Q95 125, 85 145 Q65 155, 50 140 Q35 130, 50 120'/%3E%3Cpath d='M25 210 Q35 190, 55 200 Q68 210, 60 230 Q45 245, 30 235 Q15 220, 25 210'/%3E%3Cpath d='M65 170 Q80 150, 100 160 Q110 175, 100 195 Q80 205, 65 190 Q50 180, 65 170'/%3E%3C/g%3E%3C/svg%3E");background-size:50% 100%;background-repeat:repeat-y;background-attachment:scroll;background-position:left center}
+/* Isometric buildings vector SVG - alternating sides */
+.plan,.why,.blog,.proc,.expand,.faq,.sec.alt,section.testimonials{background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-attachment:scroll;background-position:left center}
+.manifesto,.client-logos,.nums,.hz{background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-attachment:scroll;background-position:right center}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -108,7 +91,7 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 /* expanding image */
 /* home hero: headline on the left, photo on the right; on scroll the photo grows to full screen */
 .hx{position:relative;z-index:1;height:210vh}
-.hx .stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.hx .stick{position:sticky;top:0;height:100vh;overflow:hidden;background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-position:left center}
 .hx-text{position:relative;z-index:1;padding-top:128px;will-change:transform}
 .hx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:center}
 .hx-copy{min-width:0}
@@ -286,12 +269,12 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .hz-prog i{position:absolute;inset:0 auto 0 0;background:var(--char);width:0}
 
 /* numbers */
-.nums{position:relative;z-index:1;padding:68px 0;border-top:1px solid var(--line)}
+.nums{position:relative;z-index:1;padding:68px 0 112px;border-top:1px solid var(--line);background-size:180px 90px;background-repeat:no-repeat;background-position:center bottom}
 .nums-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.n{padding-right:30px}
+.n{padding:0 12px;text-align:center}
 .n b{display:block;font-family:var(--num);font-weight:300;font-size:clamp(46px,5vw,86px);letter-spacing:-.045em;line-height:.95;font-variant-numeric:tabular-nums lining-nums}
 .n b sup{font-size:.36em;letter-spacing:0;margin-left:.08em;color:var(--plum);font-style:normal;vertical-align:top;position:relative;top:.3em}
-.n .mono{display:block;color:var(--mut);margin-top:16px;max-width:200px;line-height:1.6}
+.n .mono{display:block;color:var(--mut);margin:16px auto 0;max-width:200px;line-height:1.6}
 
 /* process stacking */
 .proc{position:relative;z-index:1;padding:20px 0 72px}
@@ -450,7 +433,8 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
   .hero{padding-top:118px}
   .hero h1{font-size:clamp(27.2px,8.6vw,43.2px)}
   .expand{height:130vh}
-  .manifesto,.plan,.nums,.quote{padding:52px 0}
+  .manifesto,.plan,.quote{padding:52px 0}
+  .nums{padding:52px 0 112px;background-size:150px 75px}
   .hz-head{flex-direction:column;align-items:flex-start;gap:12px}
   /* Our Projects - phone layout: full-bleed swipe cards with the details over the photo */
   .hz .stick{padding:56px 0 44px}
@@ -702,17 +686,18 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .why li:hover{padding-left:12px}
 .why li:hover>span{color:var(--char)}
 .about-page .why.sec.alt{background:linear-gradient(180deg,var(--paper),var(--stone))}
-.about-page .why.sec.alt .why-grid{grid-template-columns:1fr;gap:48px}
-.about-page .why.sec.alt h2{position:static;max-width:760px;margin-top:16px}
-.about-page .why.sec.alt ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0;padding:0}
-.about-page .why.sec.alt li{display:flex;flex-direction:column;gap:22px;min-height:260px;padding:28px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.58);box-shadow:0 16px 36px -30px rgba(21,18,21,.45);transition:transform .35s var(--out),border-color .35s,box-shadow .35s}
+.about-page .why.sec.alt .why-grid{grid-template-columns:1fr;gap:24px}
+.about-page .why.sec.alt h2{position:static;max-width:760px;margin-top:0;font-size:clamp(34px,4vw,56px)}
+.about-page .why.sec.alt ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;border:0;padding:0}
+.about-page .why.sec.alt li{display:flex;flex-direction:column;gap:14px;min-height:232px;padding:18px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.58);box-shadow:0 12px 30px -26px rgba(21,18,21,.4);transition:transform .35s var(--out),border-color .35s,box-shadow .35s}
 .about-page .why.sec.alt .vals-mark{width:100%;margin-bottom:0}
 .about-page .why.sec.alt .vals-mark .mono{margin:0;color:var(--brass)}
-.about-page .why.sec.alt li:hover{padding:28px;transform:translateY(-5px);border-color:rgba(132,34,162,.3);box-shadow:0 20px 42px -28px rgba(21,18,21,.42)}
-.about-page .why.sec.alt h3{font-size:clamp(21px,1.9vw,28px)}
-.about-page .why.sec.alt p{line-height:1.65}
-@media (max-width:1000px){.about-page .why.sec.alt ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.about-page .why.sec.alt .why-grid{gap:32px}.about-page .why.sec.alt ol{grid-template-columns:1fr}.about-page .why.sec.alt li{min-height:0;padding:24px}.about-page .why.sec.alt li:hover{padding:24px}}
+.about-page .why.sec.alt li:hover{padding:18px;transform:translateY(-3px);border-color:rgba(132,34,162,.3);box-shadow:0 18px 34px -24px rgba(21,18,21,.35)}
+.about-page .why.sec.alt h3{font-size:clamp(17px,1.35vw,20px);line-height:1.3}
+.about-page .why.sec.alt p{margin:0;font-size:14px;line-height:1.55}
+@media (max-width:1100px){.about-page .why.sec.alt ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.about-page .why.sec.alt .why-grid{gap:22px}.about-page .why.sec.alt ol{grid-template-columns:repeat(2,minmax(0,1fr))}.about-page .why.sec.alt li{min-height:220px;padding:16px}.about-page .why.sec.alt li:hover{padding:16px}}
+@media (max-width:420px){.about-page .why.sec.alt ol{grid-template-columns:1fr}.about-page .why.sec.alt li{min-height:0}}
 .home-why{padding:48px 0 52px;background:var(--stone);color:var(--char)}
 .home-why-head{margin-bottom:24px}
 .home-why-label{color:var(--plum)}
