@@ -28,10 +28,29 @@ $('#zPh').insertAdjacentHTML('afterbegin',Z.map((z,i)=>ZP[i].length?`<img src="$
 const zImgs=[...$('#zPh').querySelectorAll('img')],zones=$$('.zone'),zNum=i=>String(i+1).padStart(2,'0');
 function zone(i){zones.forEach(g=>g.classList.toggle('on',+g.dataset.z===i));zImgs.forEach(im=>im.classList.toggle('on',+im.dataset.zone===i));const z=Z[i],n=G[i].length;
   $('#zK').textContent=`Area ${zNum(i)} · ${z[1]} of floor space`;$('#zT').textContent=z[0];$('#zD').textContent=z[2];$('#zL').innerHTML=z[3].map(x=>`<li>${x}</li>`).join('');
-  $('#zBtn').hidden=!n;$('#zBtn').firstChild.textContent=`View ${z[0].toLowerCase()} photos (${n}) `;$('#zPh').style.cursor=n?'':'default';$('#zonePrev').setAttribute('aria-label',`Previous office area: ${Z[(i+Z.length-1)%Z.length][0]}`);$('#zoneNext').setAttribute('aria-label',`Next office area: ${Z[(i+1)%Z.length][0]}`)}
-let zCur=0;
-zones.forEach(g=>{const pick=()=>{zCur=+g.dataset.z;zone(zCur)};g.onmouseenter=pick;g.onfocus=pick;g.onclick=()=>{pick();zgOpen(zCur)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();zgOpen(zCur)}}});zone(0);
-$('#zBtn').onclick=()=>zgOpen(zCur);$('#zPh').onclick=()=>zgOpen(zCur);$('#zonePrev').onclick=e=>{e.stopPropagation();zCur=(zCur+Z.length-1)%Z.length;zone(zCur)};$('#zoneNext').onclick=e=>{e.stopPropagation();zCur=(zCur+1)%Z.length;zone(zCur)};
+  $('#zBtn').hidden=!n;$('#zBtn').firstChild.textContent=`View ${z[0].toLowerCase()} photos (${n}) `;$('#zPh').style.cursor=n?'':'default';
+  $('#zonePrev').hidden=n<2;$('#zoneNext').hidden=n<2;
+  $('#zonePrev').setAttribute('aria-label',`Previous photo in ${z[0]}`);$('#zoneNext').setAttribute('aria-label',`Next photo in ${z[0]}`)}
+let zCur=0,zPhoto=0;
+function zonePhoto(k){
+  const photos=G[zCur];
+  if(!photos.length)return;
+  zPhoto=(k+photos.length)%photos.length;
+  const image=zImgs.find(im=>+im.dataset.zone===zCur);
+  if(image){
+    image.classList.remove('on');
+    const src=photos[zPhoto];
+    const preloader=new Image();
+    preloader.onload=()=>{image.src=src;image.classList.add('on')};
+    preloader.src=src;
+  }
+  $('#zonePrev').hidden=photos.length<2;
+  $('#zoneNext').hidden=photos.length<2;
+}
+zones.forEach(g=>{const pick=()=>{zCur=+g.dataset.z;zPhoto=0;zone(zCur);zonePhoto(0)};g.onmouseenter=pick;g.onfocus=pick;g.onclick=()=>{pick();zgOpen(zCur)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();zgOpen(zCur)}}});zone(0);zonePhoto(0);
+$('#zBtn').onclick=()=>zgOpen(zCur);$('#zPh').onclick=e=>{if(!e.target.closest('.zone-arrow'))zgOpen(zCur)};
+$('#zonePrev').onclick=e=>{e.preventDefault();e.stopPropagation();zonePhoto(zPhoto-1)};
+$('#zoneNext').onclick=e=>{e.preventDefault();e.stopPropagation();zonePhoto(zPhoto+1)};
 // zone gallery
 const zg=$('#zg'),zgImg=$('#zgImg'),zgTh=$('#zgThumbs');let zgZ=0,zgI=0,zgLast=null;
 function zgShow(k){const a=G[zgZ];zgI=(k+a.length)%a.length;zgImg.classList.remove('on');const src=a[zgI];const im=new Image();im.onload=()=>{zgImg.src=src;zgImg.alt=Z[zgZ][0]+' - photo '+(zgI+1);zgImg.classList.add('on')};im.src=src;
