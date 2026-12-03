@@ -94,7 +94,7 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .hx{position:relative;z-index:1;height:210vh}
 .hx .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .hx-text{position:relative;z-index:1;padding-top:128px;will-change:transform}
-.hx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:start}
+.hx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:center}
 .hx-copy{min-width:0}
 .hx h1{font-size:clamp(40px,5.6vw,100px)}
 .hx h1 .ln{display:block;overflow:hidden;padding-bottom:.24em;margin-bottom:-.16em}
