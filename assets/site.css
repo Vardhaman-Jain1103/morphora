@@ -10,10 +10,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);background-color:var(--stone);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E"),radial-gradient(ellipse 100% 65% at 0% 0%,rgba(200,165,90,.14),transparent 60%),radial-gradient(ellipse 70% 60% at 100% 0%,rgba(132,34,162,.08),transparent 60%),radial-gradient(ellipse 80% 60% at 100% 100%,rgba(176,141,87,.1),transparent 60%),radial-gradient(ellipse 60% 60% at 0% 100%,rgba(132,34,162,.06),transparent 60%),radial-gradient(ellipse 60% 60% at 50% 50%,rgba(245,242,236,.35),transparent 70%);background-size:300px 300px,auto,auto,auto,auto,auto;background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;background-attachment:scroll,fixed,fixed,fixed,fixed,fixed;color:var(--char);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
 body{isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("isometric-buildings-vector.svg?v=3") right center / clamp(240px,52vw,680px) auto no-repeat;opacity:.6}
-/* Isometric buildings vector SVG - alternating sides */
-.plan,.why,.blog,.proc,.expand,.faq,.sec.alt,section.testimonials{background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-attachment:scroll;background-position:left center}
-.manifesto,.client-logos,.nums,.hz{background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-attachment:scroll;background-position:right center}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -110,7 +106,7 @@ header.open .menu-t b i:last-child{width:100%;transform:translateY(-3.25px) rota
 .launch-button:hover{background:var(--plum)}
 @media (max-width:600px){.launch-page{padding:110px 18px 56px}.launch-clock{margin-top:32px}.launch-unit{padding:18px 4px}.launch-unit small{font-size:9px;letter-spacing:.08em}}
 .hx{position:relative;z-index:1;height:210vh}
-.hx .stick{position:sticky;top:0;height:100vh;overflow:hidden;background-image:url('isometric-buildings-vector.svg?v=3');background-size:50% 100%;background-repeat:no-repeat;background-position:left center}
+.hx .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .hx-text{position:relative;z-index:1;padding-top:128px;will-change:transform}
 .hx-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,3.4vw,64px);align-items:center}
 .hx-copy{min-width:0}

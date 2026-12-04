@@ -47,6 +47,7 @@ if ($step === 'form' && is_post()) {
             foreach ($seed['pages'] as $p) {
                 if (($p['slug'] ?? '') === 'about') $p['body'] = about_values_v6((string)$p['body']);
                 if (($p['slug'] ?? '') === 'privacy-policy') $p['body'] = privacy_policy_body();
+                if (($p['slug'] ?? '') === 'terms-and-conditions') $p['body'] = terms_and_conditions_body();
                 if (($p['slug'] ?? '') === 'pmc') $p['body'] = preg_replace(
                     '~<!--sc:projects \{"label":"\( 04 - Our work \)","h2":"Projects we have <em>managed\.</em>","slugs":\[[^\]]*\],"three":false\}-->~',
                     '<!--sc:projects {"label":"( 04 - Our work )","h2":"Projects we have <em>managed.</em>","pmc":true,"three":false}-->',

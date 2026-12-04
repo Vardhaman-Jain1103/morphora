@@ -18,8 +18,9 @@
  *  14 - Publish the supplied 2026 privacy policy.
  *  15 - Promote Jaipur as a top city.
  *  16 - Add map coordinates for custom cities.
+ *  17 - Publish the supplied 2026 terms and conditions.
  */
-const DB_VERSION = 16;
+const DB_VERSION = 17;
 
 function migrate(): void
 {
@@ -39,6 +40,7 @@ function migrate(): void
         $seed = seed_data();
         about_seed($seed);
         privacy_policy_update();
+        terms_and_conditions_update();
         $about = row('SELECT id, body FROM pages WHERE slug = "about"');
         if ($about) {
             $body = about_body_v2((string)$about['body']);
@@ -82,6 +84,21 @@ function privacy_policy_update(): void
 {
     $page = row('SELECT id FROM pages WHERE slug = "privacy-policy"');
     if ($page) q('UPDATE pages SET body = ? WHERE id = ?', [privacy_policy_body(), $page['id']]);
+}
+
+function terms_and_conditions_body(): string
+{
+    $body = file_get_contents(APP . '/database/terms-and-conditions.html');
+    if ($body === false || trim($body) === '') {
+        throw new RuntimeException('app/database/terms-and-conditions.html is missing or empty.');
+    }
+    return trim($body);
+}
+
+function terms_and_conditions_update(): void
+{
+    $page = row('SELECT id FROM pages WHERE slug = "terms-and-conditions"');
+    if ($page) q('UPDATE pages SET body = ? WHERE id = ?', [terms_and_conditions_body(), $page['id']]);
 }
 
 /** Give each sortable resource consecutive one-based positions and enforce unique positions per table. */

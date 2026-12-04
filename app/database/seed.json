@@ -99,7 +99,7 @@
    "nav": "",
    "foot_label": "",
    "foot_title": "",
-   "body": "<section class=\"phero\">\n  <div class=\"wrap\">\n    <nav class=\"crumb mono\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a> <span>/</span> <span aria-current=\"page\">Terms and Conditions</span></nav>\n    <h1 class=\"disp\">Terms and Conditions</h1>\n    <div class=\"phero-meta\"><p>Please read this page carefully. If you have any questions, email us at hello@morphoraspaces.com.</p></div>\n  </div>\n</section>\n\n<section class=\"sec\" style=\"padding-top:20px\"><div class=\"wrap\"><div class=\"prose\">\n<p>At Morphora Spaces, we don’t just design interiors we challenge conventions. By blending creativity with strategy, we deliver transformative spaces that go far beyond aesthetics.</p>\n</div></div></section>"
+   "body": "<section class=\"phero\">\n  <div class=\"wrap\">\n    <nav class=\"crumb mono\" aria-label=\"Breadcrumb\"><a href=\"/\">Home</a> <span>/</span> <span aria-current=\"page\">Terms and Conditions</span></nav>\n    <h1 class=\"disp\">Terms <em>&amp; Conditions</em></h1>\n    <div class=\"phero-meta\"><p>Last updated: 1 December 2026</p></div>\n  </div>\n</section>\n\n<section class=\"sec\" style=\"padding-top:20px\"><div class=\"wrap\"><div class=\"prose\">\n<p>These Terms &amp; Conditions govern access to and use of the Morphora Spaces website and services.</p>\n</div></div></section>"
   },
   {
    "slug": "",
