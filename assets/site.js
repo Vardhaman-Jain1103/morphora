@@ -114,36 +114,14 @@
   $$('.client-logos').forEach(section => {
     const viewport = section.querySelector('.client-logos-viewport');
     const track = section.querySelector('.client-logo-track');
-    const controls = [...section.querySelectorAll('.client-logo-nav')];
-    if (!viewport || !track || !controls.length) return;
+    if (!viewport || !track) return;
 
-    let direction = 1, hovering = false, focused = false, dragging = false;
-    const updatePause = () => {
-      if (canHover) hovering = section.matches(':hover');
-      return hovering || focused || dragging || document.hidden;
-    };
+    let direction = 1, dragging = false;
     const loopWidth = () => track.scrollWidth / Math.max(1, track.children.length);
     const wrap = value => {
       const width = loopWidth();
       return width > 0 ? ((value % width) + width) % width : 0;
     };
-
-    controls.forEach(button => button.addEventListener('click', () => {
-      direction = Number(button.dataset.logoDirection) < 0 ? -1 : 1;
-      controls.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
-      if (reduce) viewport.scrollBy({ left: direction * Math.max(180, viewport.clientWidth * .7), behavior: 'auto' });
-    }));
-
-    if (reduce) return;
-
-    if (canHover) {
-      section.addEventListener('mouseenter', () => { hovering = true; });
-      section.addEventListener('mouseleave', () => { hovering = false; });
-    }
-    section.addEventListener('focusin', () => { focused = true; });
-    section.addEventListener('focusout', event => {
-      if (!section.contains(event.relatedTarget)) focused = false;
-    });
 
     let dragStartX = 0, dragStartScroll = 0;
     viewport.addEventListener('pointerdown', event => {
@@ -165,11 +143,13 @@
     viewport.addEventListener('pointercancel', stopDragging);
     viewport.addEventListener('lostpointercapture', stopDragging);
 
+    if (reduce) return;
+
     let previousTime = 0;
     const animate = time => {
       const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
       previousTime = time;
-      if (!updatePause() && loopWidth() > 0) {
+      if (!dragging && !document.hidden && loopWidth() > 0) {
         viewport.scrollLeft = wrap(viewport.scrollLeft + direction * loopWidth() * elapsed / 34000);
       }
       requestAnimationFrame(animate);

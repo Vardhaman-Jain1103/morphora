@@ -125,7 +125,6 @@
 
 <?php if (!empty($clientLogos)): ?>
 <section class="client-logos" aria-label="Client logos">
-  <button class="client-logo-nav client-logo-prev" type="button" data-logo-direction="-1" aria-label="Move client logos left" title="Move left" aria-pressed="false">←</button>
   <div class="client-logos-viewport" tabindex="0" role="region" aria-label="Client logos slider">
     <div class="client-logo-track">
 <?php foreach ([$clientLogos, $clientLogos] as $groupIndex => $logoGroup): ?>
@@ -143,7 +142,6 @@
 <?php endforeach ?>
     </div>
   </div>
-  <button class="client-logo-nav client-logo-next" type="button" data-logo-direction="1" aria-label="Move client logos right" title="Move right" aria-pressed="true">→</button>
 </section>
 <?php endif ?>
 
