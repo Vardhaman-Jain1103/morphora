@@ -11,7 +11,8 @@ code{background:#efe9f2;padding:1px 6px;border-radius:4px}
 .side{background:var(--ink);color:#ece7df;padding:22px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
 .brand{flex:0 0 auto}
 .brand img{height:30px;filter:brightness(0) invert(1);margin:0 8px}
-.side nav{display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-height:0;overflow-y:auto}
+.side nav{display:flex;flex:1 1 auto;flex-direction:column;gap:2px;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none}
+.side nav::-webkit-scrollbar{display:none}
 .side a{color:rgba(236,231,223,.78);text-decoration:none;padding:9px 12px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}
 .side a:hover{background:rgba(236,231,223,.08);color:#fff}
 .side a.on{background:var(--plum);color:#fff}
