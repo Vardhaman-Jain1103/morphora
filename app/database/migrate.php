@@ -19,8 +19,9 @@
  *  15 - Promote Jaipur as a top city.
  *  16 - Add map coordinates for custom cities.
  *  17 - Publish the supplied 2026 terms and conditions.
+ *  18 - Add the project start timeline to enquiries.
  */
-const DB_VERSION = 17;
+const DB_VERSION = 19;
 
 function migrate(): void
 {
@@ -36,6 +37,7 @@ function migrate(): void
         role_columns();
         pages_hero_column();
         city_map_coordinate_columns();
+        enquiry_start_column();
         if (val("SHOW COLUMNS FROM cities LIKE 'top'")) q('UPDATE cities SET top=1 WHERE slug="jaipur"');
         $seed = seed_data();
         about_seed($seed);
@@ -99,6 +101,14 @@ function terms_and_conditions_update(): void
 {
     $page = row('SELECT id FROM pages WHERE slug = "terms-and-conditions"');
     if ($page) q('UPDATE pages SET body = ? WHERE id = ?', [terms_and_conditions_body(), $page['id']]);
+}
+
+function enquiry_start_column(): void
+{
+    $exists = (int)val(
+        'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = "enquiries" AND COLUMN_NAME = "start"'
+    );
+    if (!$exists) db()->exec("ALTER TABLE enquiries ADD COLUMN start VARCHAR(100) NOT NULL DEFAULT '' AFTER size");
 }
 
 /** Give each sortable resource consecutive one-based positions and enforce unique positions per table. */

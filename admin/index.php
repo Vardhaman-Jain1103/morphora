@@ -1,7 +1,7 @@
 <?php
 /*
  * Morphora Spaces - admin panel (/admin/).
- * Routes (?r=): login, logout, dashboard, enquiries, applications, cv, list, edit, settings, users, account, upload
+ * Routes (?r=): login, logout, dashboard, enquiries, applications, cv, list, edit, settings, users, account, upload, logs
  * Access is role based: every route checks can() (permissions per role live in app/admin/auth.php).
  */
 require dirname(__DIR__) . '/app/bootstrap.php';
@@ -9,6 +9,7 @@ require APP . '/admin/auth.php';
 require APP . '/admin/resources.php';
 require APP . '/admin/ui.php';
 migrate();
+request_log_register();
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store, private');
@@ -24,7 +25,7 @@ $me = require_admin();
 if (is_post()) csrf_check();
 
 // Permission each route needs. list / edit check the content type inside res_or_404().
-$routeCap = ['enquiries' => 'enquiries', 'applications' => 'applications', 'cv' => 'applications', 'settings' => 'settings', 'users' => 'users', 'upload' => 'upload'];
+$routeCap = ['enquiries' => 'enquiries', 'applications' => 'applications', 'cv' => 'applications', 'settings' => 'settings', 'users' => 'users', 'upload' => 'upload', 'logs' => 'settings'];
 if (isset($routeCap[$r])) require_cap($routeCap[$r]);
 
 switch ($r) {
@@ -36,6 +37,7 @@ switch ($r) {
     case 'reorder': admin_reorder(); break;
     case 'settings': admin_settings(); break;
     case 'users': admin_users($me); break;
+    case 'logs': admin_logs($me); break;
     case 'account': admin_account($me); break;
     case 'upload': admin_upload(); break;
     case 'upload-diag': admin_upload_diag(); break;
@@ -152,9 +154,10 @@ function admin_dashboard(array $me): void
 function enquiry_table(array $list): string
 {
     if (!$list) return '<p class="empty">No enquiries yet.</p>';
-    $h = '<table class="tbl"><thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Service</th><th>Source</th><th>Status</th><th>Received</th></tr></thead><tbody>';
+    $h = '<table class="tbl"><thead><tr><th>Contact name</th><th>Created time</th><th>Company name</th><th>Email</th><th>City</th><th>Phone</th><th>Start timeline</th><th>Project size</th><th>Remarks</th></tr></thead><tbody>';
     foreach ($list as $q) {
-        $h .= '<tr class="' . ($q['status'] === 'new' ? 'unread' : '') . '"><td><a href="/admin/?r=enquiries&id=' . $q['id'] . '">' . e($q['name']) . '</a>' . ($q['company'] ? '<small>' . e($q['company']) . '</small>' : '') . '</td><td><a href="tel:' . e(preg_replace('/[^\d+]/', '', $q['phone'])) . '">' . e($q['phone']) . '</a></td><td>' . e($q['city']) . '</td><td>' . e($q['service']) . '</td><td>' . ($q['source'] === 'chat' ? 'Chat' : 'Form') . '</td><td>' . status_pill($q['status'], ENQ_STATUS) . '</td><td title="' . e($q['created_at']) . '">' . e(ago($q['created_at'])) . '</td></tr>';
+        $created = date('d M Y, h:i A', strtotime((string)$q['created_at']));
+        $h .= '<tr class="' . ($q['status'] === 'new' ? 'unread' : '') . '"><td><a href="/admin/?r=enquiries&id=' . $q['id'] . '">' . e($q['name']) . '</a></td><td title="' . e($q['created_at']) . '">' . e($created) . '</td><td>' . e($q['company']) . '</td><td>' . e($q['email']) . '</td><td>' . e($q['city']) . '</td><td><a href="tel:' . e(preg_replace('/[^\d+]/', '', $q['phone'])) . '">' . e($q['phone']) . '</a></td><td>' . e($q['start'] ?? '') . '</td><td>' . e($q['size']) . '</td><td>' . e(str_limit((string)$q['message'], 80)) . '</td></tr>';
     }
     return $h . '</tbody></table>';
 }
@@ -176,7 +179,7 @@ function admin_enquiries(): void
 <div class="cols">
   <section class="card">
     <dl class="kv">
-<?php foreach (['Name' => 'name', 'Company' => 'company', 'Phone' => 'phone', 'Email' => 'email', 'City' => 'city', 'Office size' => 'size', 'Service' => 'service', 'Message' => 'message', 'Source' => 'source', 'From page' => 'page', 'Came from' => 'referrer', 'Campaign' => 'utm', 'Received' => 'created_at'] as $l => $k): if ((string)$q[$k] === '') continue; ?>
+<?php foreach (['Contact name' => 'name', 'Company name' => 'company', 'Email' => 'email', 'City' => 'city', 'Phone' => 'phone', 'When do you want to start' => 'start', 'Project size' => 'size', 'Remarks' => 'message', 'Source' => 'source', 'From page' => 'page', 'Came from' => 'referrer', 'Campaign' => 'utm', 'Created time' => 'created_at'] as $l => $k): if (!array_key_exists($k, $q) || (string)$q[$k] === '') continue; ?>
       <dt><?= e($l) ?></dt><dd><?= nl2br(e($k === 'source' ? ($q[$k] === 'chat' ? 'Chat assistant' : 'Contact form') : $q[$k])) ?></dd>
 <?php endforeach ?>
     </dl>
@@ -211,8 +214,8 @@ function admin_enquiries(): void
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="enquiries-' . date('Y-m-d') . '.csv"');
         $out = fopen('php://output', 'w'); fwrite($out, "\xEF\xBB\xBF");
-        fputcsv($out, ['ID', 'Received', 'Status', 'Source', 'Name', 'Company', 'Phone', 'Email', 'City', 'Office size', 'Service', 'Message', 'Page', 'Campaign', 'Notes'], ',', '"', '');
-        foreach (q('SELECT * FROM enquiries' . $w . ' ORDER BY id DESC', $args) as $x) fputcsv($out, [$x['id'], $x['created_at'], $x['status'], $x['source'], $x['name'], $x['company'], $x['phone'], $x['email'], $x['city'], $x['size'], $x['service'], $x['message'], $x['page'], $x['utm'], $x['notes']], ',', '"', '');
+        fputcsv($out, ['ID', 'Created time', 'Status', 'Source', 'Contact name', 'Company name', 'Email', 'City', 'Phone', 'When do you want to start', 'Project size', 'Remarks', 'Page', 'Campaign', 'Notes'], ',', '"', '');
+        foreach (q('SELECT * FROM enquiries' . $w . ' ORDER BY id DESC', $args) as $x) fputcsv($out, [$x['id'], $x['created_at'], $x['status'], $x['source'], $x['name'], $x['company'], $x['email'], $x['city'], $x['phone'], $x['start'] ?? '', $x['size'], $x['message'], $x['page'], $x['utm'], $x['notes']], ',', '"', '');
         exit;
     }
     [$list, $pager] = paginate('SELECT * FROM enquiries' . $w . ' ORDER BY id DESC', 'SELECT COUNT(*) FROM enquiries' . $w, $args);
@@ -862,6 +865,41 @@ function admin_users(array $me): void
 </section>
 <?php
     admin_page('Users', ob_get_clean(), 'users');
+}
+
+/* ================================================================ request logs */
+function admin_logs(array $me): void
+{
+    if (($me['role'] ?? '') !== 'administrator') admin_forbidden();
+
+    [$list, $pager] = paginate(
+        'SELECT l.*, u.name AS user_name, u.email AS user_email FROM request_logs l LEFT JOIN users u ON u.id = l.user_id ORDER BY l.id DESC',
+        'SELECT COUNT(*) FROM request_logs'
+    );
+    ob_start(); ?>
+<p class="muted">Recent request activity, retained for 30 days. Query strings, form contents, credentials and cookies are not recorded.</p>
+<section class="card">
+<?php if (!$list): ?>
+  <p class="empty">No request logs yet.</p>
+<?php else: ?>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Time</th><th>IP address</th><th>Request</th><th>Status</th><th>Admin user</th></tr></thead>
+    <tbody>
+<?php foreach ($list as $log): ?>
+      <tr>
+        <td><?= e(date('d M Y, h:i:s A', strtotime((string)$log['created_at']))) ?></td>
+        <td><?= e($log['ip']) ?></td>
+        <td><code><?= e($log['method'] . ' ' . $log['path']) ?></code></td>
+        <td><?= (int)$log['status'] ?></td>
+        <td><?= e($log['user_name'] ? $log['user_name'] . ' (' . $log['user_email'] . ')' : 'Visitor') ?></td>
+      </tr>
+<?php endforeach ?>
+    </tbody>
+  </table></div><?= $pager ?>
+<?php endif ?>
+</section>
+<?php
+    admin_page('Request logs', ob_get_clean(), '');
 }
 
 /* ================================================================ upload */

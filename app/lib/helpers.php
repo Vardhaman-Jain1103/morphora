@@ -63,6 +63,44 @@ function client_ip(): string
     return '0.0.0.0';
 }
 
+function request_log_write(): void
+{
+    $requestUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
+    $path = parse_url($requestUri, PHP_URL_PATH);
+    $path = is_string($path) ? $path : '/';
+
+    if ($path === '/admin/' || $path === '/admin') {
+        $routeValue = $_GET['r'] ?? 'dashboard';
+        $typeValue = $_GET['t'] ?? '';
+        $route = is_string($routeValue) ? preg_replace('/[^a-z0-9_-]/i', '', $routeValue) : 'dashboard';
+        $type = is_string($typeValue) ? preg_replace('/[^a-z0-9_-]/i', '', $typeValue) : '';
+        $path = '/admin/?r=' . substr($route, 0, 40);
+        if ($type !== '') $path .= '&t=' . substr($type, 0, 40);
+    }
+
+    $path = substr(preg_replace('/[\x00-\x1F\x7F]/', '', $path), 0, 255);
+    $method = strtoupper(substr(preg_replace('/[^a-z]/i', '', (string)($_SERVER['REQUEST_METHOD'] ?? 'GET')), 0, 10));
+    if ($method === '') $method = 'GET';
+    $userId = session_status() === PHP_SESSION_ACTIVE && !empty($_SESSION['uid']) ? (int)$_SESSION['uid'] : null;
+
+    try {
+        q('INSERT INTO request_logs (ip, method, path, status, user_id) VALUES (?, ?, ?, ?, ?)', [
+            client_ip(), $method, $path, http_response_code(), $userId,
+        ]);
+        if (setting('request_logs_pruned_at') !== date('Y-m-d')) {
+            q('DELETE FROM request_logs WHERE created_at < NOW() - INTERVAL 30 DAY');
+            q('INSERT INTO settings (k, v) VALUES ("request_logs_pruned_at", ?) ON DUPLICATE KEY UPDATE v = VALUES(v)', [date('Y-m-d')]);
+        }
+    } catch (Throwable $e) {
+        error_log('Morphora request log write failed: ' . $e->getMessage());
+    }
+}
+
+function request_log_register(): void
+{
+    register_shutdown_function('request_log_write');
+}
+
 function is_post(): bool { return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'; }
 
 function str_limit(string $s, int $n): string { return mb_strlen($s) > $n ? rtrim(mb_substr($s, 0, $n - 1)) . '…' : $s; }

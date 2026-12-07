@@ -55,7 +55,7 @@ function send_mail(string $to, string $subject, string $text, ?string $replyTo =
 function notify_enquiry(array $d, int $id): void
 {
     $lines = [];
-    foreach (['Name' => 'name', 'Company' => 'company', 'Phone' => 'phone', 'Email' => 'email', 'City' => 'city', 'Office size' => 'size', 'Service' => 'service', 'Message' => 'message', 'From page' => 'page', 'Campaign' => 'utm'] as $label => $k) {
+    foreach (['Contact Name' => 'name', 'Company Name' => 'company', 'Phone' => 'phone', 'Email' => 'email', 'City' => 'city', 'When do you want to start' => 'start', 'Project Size' => 'size', 'Remarks' => 'message', 'From page' => 'page', 'Campaign' => 'utm'] as $label => $k) {
         if (!empty($d[$k])) $lines[] = str_pad($label . ':', 13) . $d[$k];
     }
     $src = $d['source'] === 'chat' ? 'chat assistant' : 'enquiry form';

@@ -262,7 +262,7 @@
     const say = (t, bad) => { note.textContent = t; note.style.color = bad ? 'var(--plum-l)' : ''; };
     if (!d.name.trim() || !d.phone.trim()) { say('Please enter your name and phone number.', true); return; }
     if (d.phone.replace(/\D/g, '').length < 10) { say('Please enter a valid phone number.', true); return; }
-    const lines = [['Name', d.name], ['Company', d.company], ['Phone', d.phone], ['Email', d.email], ['City', d.city], ['Office size', d.size], ['Service', d.service], ['Message', d.msg]]
+    const lines = [['Contact name', d.name], ['Company name', d.company], ['Email', d.email], ['City', d.city], ['Phone', d.phone], ['When do you want to start', d.start], ['Project size', d.size], ['Remarks', d.msg]]
       .filter(x => x[1] && x[1].trim()).map(x => `${x[0]}: ${x[1].trim()}`);
     const wa = waLink('New enquiry from the website (' + document.title + ')\n\n' + lines.join('\n'));
     if (!API) { window.open(wa, '_blank', 'noopener'); say('Thank you! Please press send in WhatsApp to share your details.'); form.reset(); return; }
@@ -338,8 +338,7 @@
   // ---- chat assistant (bottom-right on every page): asks a few questions, then hands off to WhatsApp ----
   // Options mirror the enquiry form in partials/footer.html - keep the two lists in sync.
   const CB_CITIES = ['Mumbai', 'Thane', 'Pune', 'Jaipur', 'Ahmedabad', 'Bengaluru'];
-  const CB_SERVICES = ['Office design & build', 'Finding office space', 'Project management', 'Not sure yet'];
-  const CB_SIZES = ['Under 2,000 sq ft', '2,000 – 5,000 sq ft', '5,000 – 10,000 sq ft', '10,000 – 25,000 sq ft', 'Over 25,000 sq ft'];
+  const CB_STARTS = ['Immediately', 'Within 1 month', '1–3 months', '3–6 months', 'More than 6 months', 'Not sure yet'];
   const cb = document.createElement('div'); cb.className = 'cb';
   cb.innerHTML = `
     <div class="cb-nudge" hidden><button class="cb-nx" type="button" aria-label="Dismiss">✕</button><span>Planning a new office? Let’s talk.</span></div>
@@ -388,11 +387,14 @@
   }
   const answer = v => cbMsg(v, 'me');
   const STEPS = [
-    () => cbSay(['Hi! I’m here to help you plan your new office.', 'To start, what’s your name?'], () => cbText({ placeholder: 'Your name' }, v => { cbData.name = v; answer(v); next(); })),
-    () => cbSay([`Nice to meet you, ${cbData.name.split(' ')[0]}. What’s the best phone number to reach you on?`], () => cbText({ type: 'tel', placeholder: '+91 98765 43210', check: v => v.replace(/\D/g, '').length < 10 ? 'Please enter a valid phone number (at least 10 digits).' : '' }, v => { cbData.phone = v; answer(v); next(); })),
+    () => cbSay(['Hi! I’m here to help you plan your new office.', 'What is your name?'], () => cbText({ placeholder: 'Contact name' }, v => { cbData.name = v; answer(v); next(); })),
+    () => cbSay([`Nice to meet you, ${cbData.name.split(' ')[0]}. What is your company name?`], () => cbText({ placeholder: 'Company name' }, v => { cbData.company = v || 'Not provided'; answer(v); next(); })),
+    () => cbSay(['What is your email address?'], () => cbText({ type: 'email', placeholder: 'you@company.com', check: v => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Please enter a valid email address.' : '' }, v => { cbData.email = v; answer(v); next(); })),
     () => cbSay(['Which city is the office in?'], () => cbText({ placeholder: 'Or type another city', chips: CB_CITIES }, v => { cbData.city = v; answer(v); next(); })),
-    () => cbSay(['What would you like help with?'], () => cbChips(CB_SERVICES, v => { cbData.service = v; answer(v); next(); })),
-    () => cbSay(['Roughly how big is the office?'], () => cbChips([...CB_SIZES, 'Not sure'], v => { cbData.size = v; answer(v); next(); })),
+    () => cbSay(['What is the best phone number to reach you on?'], () => cbText({ type: 'tel', placeholder: '+91 98765 43210', check: v => v.replace(/\D/g, '').length < 10 ? 'Please enter a valid phone number (at least 10 digits).' : '' }, v => { cbData.phone = v; answer(v); next(); })),
+    () => cbSay(['When do you want to start?'], () => cbChips(CB_STARTS, v => { cbData.start = v; answer(v); next(); })),
+    () => cbSay(['What is the project size?'], () => cbText({ placeholder: 'e.g. 5,000 sq ft' }, v => { cbData.size = v; answer(v); next(); })),
+    () => cbSay(['Any remarks or project requirements?'], () => cbText({ placeholder: 'Type your remarks' }, v => { cbData.msg = v || 'Not provided'; answer(v); next(); })),
     () => API ? cbFinish() : cbSay([`Thanks, ${cbData.name.split(' ')[0]}! Tap below to send your details to our team on WhatsApp. We’ll get back to you shortly.`], cbFinish),
   ];
   let cbStep = 0;
@@ -400,10 +402,10 @@
   function cbFinish() {
     cbIn.innerHTML = '';
     const sum = document.createElement('dl'); sum.className = 'cb-sum';
-    [['Name', cbData.name], ['Phone', cbData.phone], ['City', cbData.city], ['Service', cbData.service], ['Office size', cbData.size]].forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; sum.append(dt, dd); });
+    [['Contact name', cbData.name], ['Company name', cbData.company], ['Email', cbData.email], ['City', cbData.city], ['Phone', cbData.phone], ['When do you want to start', cbData.start], ['Project size', cbData.size], ['Remarks', cbData.msg]].forEach(([k, v]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; sum.append(dt, dd); });
     cbLog.append(sum); cbScroll();
     const a = document.createElement('a'); a.className = 'cb-go'; a.target = '_blank'; a.rel = 'noopener';
-    a.href = waLink('New enquiry from the website chat (' + document.title + ')\n\nName: ' + cbData.name + '\nPhone: ' + cbData.phone + '\nCity: ' + cbData.city + '\nService: ' + cbData.service + '\nOffice size: ' + cbData.size);
+    a.href = waLink('New enquiry from the website chat (' + document.title + ')\n\nContact name: ' + cbData.name + '\nCompany name: ' + cbData.company + '\nEmail: ' + cbData.email + '\nCity: ' + cbData.city + '\nPhone: ' + cbData.phone + '\nWhen do you want to start: ' + cbData.start + '\nProject size: ' + cbData.size + '\nRemarks: ' + cbData.msg);
     a.textContent = 'Send on WhatsApp ↗';
     const r = document.createElement('button'); r.type = 'button'; r.className = 'cb-re'; r.textContent = 'Start over';
     r.onclick = () => { cbLog.innerHTML = ''; cbData = {}; cbStep = 0; STEPS[0](); };
@@ -411,7 +413,7 @@
     // PHP site: save the lead first; WhatsApp stays available as a second option
     const first = cbData.name.split(' ')[0];
     cbIn.innerHTML = '<p class="cb-wait">Sending your details…</p>';
-    sendEnquiry({ source: 'chat', name: cbData.name, phone: cbData.phone, city: cbData.city, service: cbData.service, size: cbData.size })
+    sendEnquiry({ source: 'chat', name: cbData.name, company: cbData.company, email: cbData.email, phone: cbData.phone, city: cbData.city, start: cbData.start, size: cbData.size, msg: cbData.msg })
       .then(() => cbSay([`Thanks, ${first}! Our team has your details and will call you within one working day.`, 'Prefer to chat now? You can also message us on WhatsApp.'], () => { a.textContent = 'Chat on WhatsApp ↗'; cbIn.innerHTML = ''; cbIn.append(a, r); }))
       .catch(() => cbSay([`Thanks, ${first}! Tap below to send your details to our team on WhatsApp.`], () => { cbIn.innerHTML = ''; cbIn.append(a, r); }));
   }

@@ -7,6 +7,7 @@
  */
 require __DIR__ . '/app/bootstrap.php';
 migrate();
+request_log_register();
 const MORPHORA_LAUNCH_AT = '2026-12-04T05:30:00+05:30';
 
 $uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
@@ -364,15 +365,15 @@ function api_enquiry(): void
     $d = [
         'source' => in_array($in('source', 10), ['form', 'chat'], true) ? $in('source', 10) : 'form',
         'name' => $in('name', 150), 'company' => $in('company', 150), 'phone' => $in('phone', 40), 'email' => $in('email'),
-        'city' => $in('city', 100), 'size' => $in('size', 60), 'service' => $in('service', 100), 'message' => $in('msg', 4000),
+        'city' => $in('city', 100), 'size' => $in('size', 60), 'start' => $in('start', 100), 'service' => $in('service', 100), 'message' => $in('msg', 4000),
         'page' => $in('page', 255), 'referrer' => $in('ref', 255), 'utm' => $in('utm', 255),
     ];
     if ($d['name'] === '') json_out(['ok' => false, 'error' => 'Please enter your name.'], 422);
     if (strlen(preg_replace('/\D/', '', $d['phone'])) < 10) json_out(['ok' => false, 'error' => 'Please enter a valid phone number.'], 422);
     if ($d['email'] !== '' && !filter_var($d['email'], FILTER_VALIDATE_EMAIL)) json_out(['ok' => false, 'error' => 'Please check your email address.'], 422);
     $spam = preg_match('~https?://|\[url=~i', $d['name'] . $d['company']) ? 'spam' : 'new';
-    q('INSERT INTO enquiries (source, name, company, phone, email, city, size, service, message, page, referrer, utm, status, ip, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
-        $d['source'], $d['name'], $d['company'], $d['phone'], $d['email'], $d['city'], $d['size'], $d['service'], $d['message'], $d['page'], $d['referrer'], $d['utm'], $spam, $ip, mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255),
+    q('INSERT INTO enquiries (source, name, company, phone, email, city, size, start, service, message, page, referrer, utm, status, ip, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', [
+        $d['source'], $d['name'], $d['company'], $d['phone'], $d['email'], $d['city'], $d['size'], $d['start'], $d['service'], $d['message'], $d['page'], $d['referrer'], $d['utm'], $spam, $ip, mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255),
     ]);
     $id = (int)db()->lastInsertId();
     if ($spam === 'new') notify_enquiry($d, $id);

@@ -26,31 +26,24 @@ $mail = setting('email', 'hello@morphoraspaces.com');
       </div>
       <form class="cform" id="cform" method="post" action="/api/enquiry/" novalidate>
         <h3>Send us an enquiry</h3>
-        <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Full name" required maxlength="150"></label>
-        <label>Company<input name="company" type="text" autocomplete="organization" placeholder="Company name" maxlength="150"></label>
-        <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+91" required maxlength="40"></label>
+        <label>Contact name<input name="name" type="text" autocomplete="name" placeholder="Full name" required maxlength="150"></label>
+        <label>Company name<input name="company" type="text" autocomplete="organization" placeholder="Company name" maxlength="150"></label>
         <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="190"></label>
         <label>City<input name="city" type="text" placeholder="e.g. Mumbai" maxlength="100"></label>
-        <label>Office size
-          <select name="size">
-            <option value="">Select size</option>
-            <option>Under 2,000 sq ft</option>
-            <option>2,000 – 5,000 sq ft</option>
-            <option>5,000 – 10,000 sq ft</option>
-            <option>10,000 – 25,000 sq ft</option>
-            <option>Over 25,000 sq ft</option>
-          </select>
-        </label>
-        <label class="full">What do you need?
-          <select name="service">
-            <option value="">Select a service</option>
-            <option>Office design &amp; build</option>
-            <option>Finding office space</option>
-            <option>Project management</option>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="+91" required maxlength="40"></label>
+        <label>When do you want to start?
+          <select name="start">
+            <option value="">Select timeline</option>
+            <option>Immediately</option>
+            <option>Within 1 month</option>
+            <option>1–3 months</option>
+            <option>3–6 months</option>
+            <option>More than 6 months</option>
             <option>Not sure yet</option>
           </select>
         </label>
-        <label class="full">Message<textarea name="msg" placeholder="Tell us about your project, timeline or budget" maxlength="4000"></textarea></label>
+        <label class="full">What is the project size?<input name="size" type="text" placeholder="e.g. 5,000 sq ft" maxlength="60"></label>
+        <label class="full">Remarks<textarea name="msg" placeholder="Tell us about your project requirements" maxlength="4000"></textarea></label>
         <!-- spam trap: real visitors never see or fill this -->
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="send"><button type="submit">Get a Quote →</button><span class="note" id="cnote">We reply within one working day.</span></div>
