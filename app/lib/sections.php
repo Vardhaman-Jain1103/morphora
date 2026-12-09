@@ -322,13 +322,14 @@ function sc_team(array $o): string
     foreach ($list as $t) {
         if ($founderId !== null && (string)$t['id'] === (string)$founderId) continue;
         $ph = $t['photo'] !== '' ? '<img src="' . e($t['photo']) . '" alt="' . e($t['name'] . ', ' . $t['role']) . '" loading="lazy">' : '<span class="ini" aria-hidden="true">' . e(initials($t['name'])) . '</span>';
+        $hideLinkedIn = preg_match('/^vardhaman\s+jain$/i', trim((string)$t['name'])) === 1;
         $cards .= '      <article class="tm rv"><div class="ph">' . $ph . '</div><h3>' . e($t['name']) . '</h3><span class="mono">' . e($t['role']) . '</span>'
             . (trim((string)$t['bio']) !== '' ? '<p>' . e($t['bio']) . '</p>' : '')
-            . ($t['linkedin'] !== '' ? '<a class="tm-in" href="' . e($t['linkedin']) . '" target="_blank" rel="noopener">LinkedIn ↗</a>' : '') . "</article>\n";
+            . (!$hideLinkedIn && $t['linkedin'] !== '' ? '<a class="tm-in" href="' . e($t['linkedin']) . '" target="_blank" rel="noopener">LinkedIn ↗</a>' : '') . "</article>\n";
         if ($t['status'] === 'published') {
             $person = ['@type' => 'Person', 'name' => $t['name'], 'jobTitle' => $t['role'], 'worksFor' => ['@id' => org_id()]];
             if ($t['photo'] !== '') $person['image'] = abs_url($t['photo']);
-            if ($t['linkedin'] !== '') $person['sameAs'] = [$t['linkedin']];
+            if (!$hideLinkedIn && $t['linkedin'] !== '') $person['sameAs'] = [$t['linkedin']];
             schema_add($person);
         }
     }
